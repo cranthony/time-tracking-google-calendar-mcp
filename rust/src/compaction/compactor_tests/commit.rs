@@ -128,6 +128,92 @@ fn refuses_when_the_calendar_changed_after_the_preview() {
     assert!(setup.patches().is_empty());
 }
 
+// -- a write refused as made to an older version (a 412) ----------------------------
+
+/// The writes to `event_id` the calendar was sent: each attempt.
+fn attempts(setup: &Setup, event_id: &str) -> usize {
+    setup.patches().iter().filter(|(id, _)| id == event_id).count()
+}
+
+#[test]
+fn an_instance_whose_version_a_sibling_moved_on_is_still_changed() {
+    // Each hour from 07:00: its instances not edited on their own share the
+    // series' etag, which a first edit to any of them moves on.
+    let series = Event {
+        id: Some("gu".into()),
+        summary: Some("Get up".into()),
+        start: Some(time_at("07:00")),
+        end: Some(time_at("07:30")),
+        time_zone: Some("UTC".into()),
+        recurrence: Some(vec!["RRULE:FREQ=HOURLY;COUNT=3".into()]),
+        ..Default::default()
+    };
+    let setup = Setup::new(&[("07:10", "up"), ("07:40", "ready")], Some(vec![series]), "11:30");
+    let (first, second) = ("gu_20260101T070000Z", "gu_20260101T080000Z");
+    let id = planned(
+        &setup,
+        vec![
+            EventDecision { event_id: Some(first.into()), start_note: Some(setup.note_id(2)), end_note: Some(setup.note_id(3)), ..EventDecision::new("keep") },
+            EventDecision { event_id: Some(second.into()), ..EventDecision::new("cancel") },
+        ],
+    );
+
+    let result = setup.commit(&id);
+
+    assert_eq!(result.status, "applied");
+    // One of the two was refused, made to the version the other's write
+    // moved on, and made again.
+    assert_eq!(attempts(&setup, first) + attempts(&setup, second), 3);
+    let moved = setup.event(first);
+    assert_eq!((moved.start, moved.end), (Some(time_at("07:10")), Some(time_at("07:40"))));
+    assert_eq!(setup.event(second).status.as_deref(), Some("cancelled"));
+}
+
+#[test]
+fn a_refused_write_is_made_again_while_the_event_is_as_planned() {
+    let setup = Setup::standard();
+    let id = planned(&setup, setup.email_then_report());
+    setup.fail_next("PATCH", "/events/e1", 412);
+    setup.fail_next("PATCH", "/events/e1", 412);
+
+    let result = setup.commit(&id);
+
+    assert_eq!(result.status, "applied");
+    assert_eq!(attempts(&setup, "e1"), 3);
+    assert_eq!(setup.event("e1").start, Some(time_at("09:05")));
+}
+
+#[test]
+fn a_write_refused_each_time_is_given_up_on() {
+    let setup = Setup::standard();
+    let id = planned(&setup, setup.email_then_report());
+    for _ in 0..STALE_TRIES {
+        setup.fail_next("PATCH", "/events/e1", 412);
+    }
+
+    refused(setup.try_commit(&id), "changed in the calendar since");
+
+    assert_eq!(attempts(&setup, "e1"), STALE_TRIES);
+}
+
+#[test]
+fn a_refused_write_to_an_event_changed_since_is_not_made_again() {
+    let setup = Setup::standard();
+    let id = planned(&setup, setup.email_then_report());
+    // Changed in Calendar, but not yet in its feed: what's kept still has
+    // it as planned, so its write is sent, onto the version kept.
+    let calendar = setup.t.calendar_id.clone();
+    setup.t.fake.with(|s| {
+        s.hold_feed(&calendar, true);
+        s.edit_event_by_hand(&calendar, "e1", json!({"description": "Someone's own words"}));
+    });
+
+    refused(setup.try_commit(&id), "changed in the calendar since");
+
+    assert_eq!(attempts(&setup, "e1"), 1);
+    assert_eq!(setup.event("e1").description.as_deref(), Some("Someone's own words"));
+}
+
 #[test]
 fn refuses_an_abandoned_compaction() {
     let setup = Setup::standard();

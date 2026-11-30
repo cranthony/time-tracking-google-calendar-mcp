@@ -110,7 +110,7 @@ use super::proposals::{
 use crate::determinism;
 use crate::event::{parse_iso, Event, Moment};
 use crate::facts::{fact_problems, Facts, SELF_ID};
-use crate::google::calendar::BATCH_SIZE;
+use crate::google::calendar::{BATCH_SIZE, STALE_TRIES};
 use crate::google::{BatchRequest, GoogleError};
 use crate::py;
 use crate::stores::action_calendar::ActionCalendar;
@@ -3429,10 +3429,11 @@ impl NoteCompactor {
         let updated: Vec<String> = pending.iter().filter(|s| steps[**s].action != "create").map(|s| target(&steps[*s])).collect();
         self.client.client().prefetch_events(&updated)?;
         let related = |a: &str, b: &str| a == b || a.starts_with(&format!("{b}_")) || b.starts_with(&format!("{a}_"));
-        let changed_since = |step: &JournalStep, event_id: &str| {
+        let changed_since = |step: &JournalStep| {
             ce(
                 format!(
-                    "event {event_id} was changed in the calendar since this compaction was planned, so its change wasn't made, and wasn't overwritten (the changes before it were made): abandon this compaction (abandon_compaction), which keeps what was made, and propose again on the calendar as it is now{}",
+                    "event {} was changed in the calendar since this compaction was planned, so its change wasn't made, and wasn't overwritten (the changes before it were made): abandon this compaction (abandon_compaction), which keeps what was made, and propose again on the calendar as it is now{}",
+                    target(step),
                     step.before.as_ref().and_then(|b| b.summary.as_deref()).map(|s| format!(" ({})", py::repr(s))).unwrap_or_default()
                 ),
                 "stale",
@@ -3444,35 +3445,9 @@ impl NoteCompactor {
         let mut blocked: Option<anyhow::Error> = None;
         for s in pending {
             let step = &steps[s];
-            let request = if step.action == "create" {
-                self.client.create_event_request(&resolve(&step.after.as_ref().unwrap().to_event(Some(&target(step))), refs))?
-            } else {
-                // Onto the version the plan was checked against (just
-                // replanned on what's kept): one changed since -- what's
-                // kept lagging Calendar's feed -- is refused, not overwritten.
-                // A field it changes that's now neither as planned from nor
-                // as planned is a change made since, which it mustn't undo.
-                let mut patch = resolve(&patch_for(step), refs);
-                // A revisited event was judged on what's changing: its
-                // judgments go, to be made again (see `judged_events`).
-                if step.action == "update" && step.event_id.as_ref().is_some_and(|e| revisits.contains(e)) {
-                    patch.judgments = Some(Map::new());
-                }
-                // So does one whose facts go: they're what it was judged on
-                // (an event moved from the past to after now loses them --
-                // see compaction::plan).
-                if step.action == "update" && step.before.as_ref().is_some_and(|b| b.facts.is_some()) && step.after.as_ref().is_some_and(|a| a.facts.is_none()) {
-                    patch.judgments = Some(Map::new());
-                }
-                if let Some(id) = patch.id.clone() {
-                    let now = self.client.get_event(&id)?;
-                    if step.action != "cancel" && !as_planned(step, &EventState::from_event(&now)) {
-                        blocked = Some(changed_since(step, &id));
-                        break;
-                    }
-                    patch.etag = now.etag;
-                }
-                self.client.update_event_request(&patch)?
+            let Some(request) = self.step_request(compaction_id, step, refs, revisits, false)? else {
+                blocked = Some(changed_since(step));
+                break;
             };
             match batches.last_mut() {
                 Some(batch) if batch.len() < BATCH_SIZE && !batch.iter().any(|(o, _)| related(&target(&steps[*o]), &target(step))) => batch.push((s, request)),
@@ -3481,43 +3456,104 @@ impl NoteCompactor {
         }
         let mut done = Vec::new();
         for batch in batches {
-            let requests: Vec<BatchRequest> = batch.iter().map(|(_, r)| r.clone()).collect();
-            let mut answers = match self.client.client().send_writes(&requests) {
-                Ok(answers) => answers,
-                Err(e) => return Ok((done, Some(e))),
-            };
-            // A priority label refused may have been removed since the
-            // labels were made sure of: if it was, it's back, so those are
-            // sent again.
-            let label = |i: usize| requests[i].body.as_ref().and_then(|b| b["eventLabelId"].as_str());
-            let refused: Vec<usize> = (0..answers.len()).filter(|&i| answers[i].is_err() && label(i).is_some()).collect();
-            if let Some(&first) = refused.first() {
-                let error = answers[first].as_ref().err().unwrap();
-                if self.client.label_restored(label(first), error)? {
-                    let again: Vec<BatchRequest> = refused.iter().map(|&i| requests[i].clone()).collect();
-                    let resent = match self.client.client().send_writes(&again) {
-                        Ok(resent) => resent,
-                        Err(e) => return Ok((done, Some(e))),
-                    };
-                    for (i, answer) in refused.into_iter().zip(resent) {
-                        answers[i] = answer;
+            let mut sending = batch;
+            let mut tries = 1;
+            while !sending.is_empty() {
+                let requests: Vec<BatchRequest> = sending.iter().map(|(_, r)| r.clone()).collect();
+                let answers = match self.send_batch(&requests) {
+                    Ok(answers) => answers,
+                    Err(e) => return Ok((done, Some(e))),
+                };
+                let mut failure = None;
+                let mut stale = Vec::new();
+                for ((s, _), answer) in sending.iter().zip(answers) {
+                    match answer {
+                        Ok(_) => done.push(*s),
+                        Err(e) if steps[*s].action == "create" && google_status(&e) == Some(409) => done.push(*s),
+                        Err(e) if google_status(&e) == Some(412) => stale.push(*s),
+                        Err(e) => failure = failure.or(Some(e)),
                     }
                 }
-            }
-            let mut failure = None;
-            for ((s, _), answer) in batch.iter().zip(answers) {
-                match answer {
-                    Ok(_) => done.push(*s),
-                    Err(e) if steps[*s].action == "create" && google_status(&e) == Some(409) => done.push(*s),
-                    Err(e) if google_status(&e) == Some(412) => failure = failure.or(Some(changed_since(&steps[*s], &target(&steps[*s])))),
-                    Err(e) => failure = failure.or(Some(e)),
+                if failure.is_some() {
+                    return Ok((done, failure));
                 }
-            }
-            if failure.is_some() {
-                return Ok((done, failure));
+                // Refused as made to an older version (a 412): read again
+                // from Calendar itself and, if what it changes is still as
+                // planned, sent again onto that version. Only the version
+                // moved on: a first edit to one of a series' instances --
+                // an earlier step's -- moves on those of the rest not
+                // edited on their own. At most STALE_TRIES attempts.
+                sending = Vec::new();
+                for s in stale {
+                    let again = match (tries < STALE_TRIES).then(|| self.step_request(compaction_id, &steps[s], refs, revisits, true)).transpose() {
+                        Ok(again) => again.flatten(),
+                        Err(e) => return Ok((done, Some(e))),
+                    };
+                    match again {
+                        Some(request) => sending.push((s, request)),
+                        None => return Ok((done, Some(changed_since(&steps[s])))),
+                    }
+                }
+                tries += 1;
             }
         }
         Ok((done, blocked))
+    }
+
+    /// The request making `step`. One changing an event is made onto the
+    /// version of it read now -- what's kept, or, `fresh`, Calendar's own --
+    /// and is None if a field it changes was changed since by anything
+    /// else (see `as_planned`): that's not overwritten.
+    fn step_request(&self, compaction_id: &str, step: &JournalStep, refs: &[(String, String)], revisits: &[String], fresh: bool) -> anyhow::Result<Option<BatchRequest>> {
+        if step.action == "create" {
+            let event = step.after.as_ref().unwrap().to_event(Some(&new_event_id(compaction_id, step.step)));
+            return self.client.create_event_request(&resolve(&event, refs)).map(Some);
+        }
+        // Onto the version the plan was checked against (just replanned on
+        // what's kept): one changed since -- what's kept lagging Calendar's
+        // feed -- is refused, not overwritten. A field it changes that's
+        // now neither as planned from nor as planned is a change made
+        // since, which it mustn't undo.
+        let mut patch = resolve(&patch_for(step), refs);
+        // A revisited event was judged on what's changing: its judgments
+        // go, to be made again (see `judged_events`).
+        if step.action == "update" && step.event_id.as_ref().is_some_and(|e| revisits.contains(e)) {
+            patch.judgments = Some(Map::new());
+        }
+        // So does one whose facts go: they're what it was judged on (an
+        // event moved from the past to after now loses them -- see
+        // compaction::plan).
+        if step.action == "update" && step.before.as_ref().is_some_and(|b| b.facts.is_some()) && step.after.as_ref().is_some_and(|a| a.facts.is_none()) {
+            patch.judgments = Some(Map::new());
+        }
+        if let Some(id) = patch.id.clone() {
+            let now = if fresh { self.client.fresh_event(&id)? } else { self.client.get_event(&id)? };
+            if step.action != "cancel" && !as_planned(step, &EventState::from_event(&now)) {
+                return Ok(None);
+            }
+            patch.etag = now.etag;
+        }
+        self.client.update_event_request(&patch).map(Some)
+    }
+
+    /// Send `requests` as one batch, answered each as `send_writes` answers
+    /// it. A priority label refused may have been removed since the labels
+    /// were made sure of: if it was, it's back, so those are sent again.
+    fn send_batch(&self, requests: &[BatchRequest]) -> anyhow::Result<Vec<anyhow::Result<Value>>> {
+        let mut answers = self.client.client().send_writes(requests)?;
+        let label = |i: usize| requests[i].body.as_ref().and_then(|b| b["eventLabelId"].as_str());
+        let refused: Vec<usize> = (0..answers.len()).filter(|&i| answers[i].is_err() && label(i).is_some()).collect();
+        if let Some(&first) = refused.first() {
+            let error = answers[first].as_ref().err().unwrap();
+            if self.client.label_restored(label(first), error)? {
+                let again: Vec<BatchRequest> = refused.iter().map(|&i| requests[i].clone()).collect();
+                let resent = self.client.client().send_writes(&again)?;
+                for (i, answer) in refused.into_iter().zip(resent) {
+                    answers[i] = answer;
+                }
+            }
+        }
+        Ok(answers)
     }
 }
 
