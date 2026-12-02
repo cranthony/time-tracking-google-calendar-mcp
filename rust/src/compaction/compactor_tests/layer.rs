@@ -297,3 +297,70 @@ fn confirming_writes_the_cut_start_an_end_edit_kept() {
     let lunch = setup.event("e3");
     assert_eq!((lunch.start, lunch.end), (Some(time_at("12:30")), Some(time_at("13:30"))));
 }
+
+// -- an edit of a split event leaves it split by what's within it -------------------
+
+/// A proposal in which Claude's call, 12:20 to 12:30, splits lunch: it's
+/// 12:00 to 12:20, and the rest, "e3~2", 12:30 to 13:00. With the call's key.
+fn lunch_split_by_a_call() -> (Setup, String, String) {
+    let setup = Setup::new(&[("09:05", "email"), ("10:20", "report")], None, "14:00");
+    let mut decisions = setup.email_then_report();
+    decisions.push(EventDecision { summary: Some("Call".into()), start: Some(time_at("12:20")), end: Some(time_at("12:30")), ..EventDecision::new("create") });
+    let p = setup.dry_run(decisions).proposal_id.unwrap();
+    let proposal = setup.get_proposal();
+    let call = proposal.events.as_ref().unwrap().iter().find(|e| e.summary.as_deref() == Some("Call")).unwrap().id.clone();
+    assert_eq!(span_of(&proposal, "e3~2"), (Some(time_at("12:30")), Some(time_at("13:00")), None));
+    (setup, p, call)
+}
+
+fn cut_by(proposal: &Proposal, id: &str) -> Option<String> {
+    proposal.events.as_ref().unwrap().iter().find(|e| e.id == id).unwrap().cut_by.clone()
+}
+
+#[test]
+fn a_start_edit_of_a_split_event_leaves_it_split() {
+    let (setup, p, call) = lunch_split_by_a_call();
+
+    // Lunch's start dragged earlier: what the call split off is still apart.
+    let proposal = setup.amend(&p, 1, vec![EventDecision { start: Some(time_at("11:45")), ..keep("e3") }]);
+
+    assert_eq!(span_of(&proposal, "e3"), (Some(time_at("11:45")), Some(time_at("12:20")), Some("user".into())));
+    assert_eq!(span_of(&proposal, "e3~2"), (Some(time_at("12:30")), Some(time_at("13:00")), None));
+    assert_eq!(cut_by(&proposal, "e3~2"), Some(call));
+}
+
+#[test]
+fn an_end_edit_of_a_split_event_leaves_it_split() {
+    let (setup, p, _) = lunch_split_by_a_call();
+
+    let proposal = setup.amend(&p, 1, vec![EventDecision { end: Some(time_at("13:30")), ..keep("e3") }]);
+
+    assert_eq!(span_of(&proposal, "e3"), (Some(time_at("12:00")), Some(time_at("12:20")), Some("user".into())));
+    assert_eq!(span_of(&proposal, "e3~2"), (Some(time_at("12:30")), Some(time_at("13:30")), None));
+}
+
+#[test]
+fn an_edit_setting_both_edges_over_what_split_it_is_refused() {
+    let (setup, p, _) = lunch_split_by_a_call();
+
+    let refusal = setup
+        .try_amend(&p, 1, Amend { decisions: vec![EventDecision { start: Some(time_at("11:45")), end: Some(time_at("13:00")), ..keep("e3") }], ..Default::default() })
+        .unwrap_err()
+        .to_string();
+
+    assert!(refusal.contains("overlaps 'Call'"), "{refusal}");
+}
+
+#[test]
+fn confirming_writes_a_split_event_an_edit_left_split() {
+    let (setup, p, _) = lunch_split_by_a_call();
+    setup.amend(&p, 1, vec![EventDecision { start: Some(time_at("11:45")), ..keep("e3") }]);
+
+    setup.call(|c| c.confirm(&p, 2)).unwrap();
+
+    let lunch = setup.event("e3");
+    assert_eq!((lunch.start, lunch.end), (Some(time_at("11:45")), Some(time_at("12:20"))));
+    let rest: Vec<(Option<Moment>, Option<Moment>)> =
+        setup.creates().iter().filter(|c| c["summary"] == "Lunch").map(|c| (moment_in(c, "start"), moment_in(c, "end"))).collect();
+    assert_eq!(rest, vec![(Some(time_at("12:30")), Some(time_at("13:00")))]);
+}

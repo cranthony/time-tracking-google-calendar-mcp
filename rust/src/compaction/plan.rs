@@ -474,9 +474,10 @@ pub fn plan_compaction(
         set_fields(copy, decision);
     }
     trim_free_edges(&mut facts);
+    let mut implied = split_free_events(&mut facts);
     let layer_end = facts.iter().filter(|f| !f.default && f.start < now).map(|f| f.end).fold(now, |a, b| if b > a { b } else { a });
     let mut cancels = cancels;
-    let implied = imply(&mut facts, &mut copies, &mut cancels, &revisits, options.history_until);
+    implied.extend(imply(&mut facts, &mut copies, &mut cancels, &revisits, options.history_until));
     let (annotated, annotated_keys, kept_out) =
         annotate(&ordered, &ignored, &mut facts, &touched, &mut copies, &cancels, &mut warnings, &mut problems, &note_targets);
     if !problems.is_empty() {
@@ -610,6 +611,85 @@ fn trim_free_edges(facts: &mut [Fact]) {
         }
     }
     facts.sort_by_key(|f| (f.start, f.end));
+}
+
+/// Each decided event with an edge left free (see [`Fact::free_start`]),
+/// split around the decided events wholly within it, as the layer splits
+/// an undecided event: an edit of a split event's start or end leaves the
+/// rest to the layer, so what split it still does. Its first piece keeps
+/// the event, and each later one is a new event like it, still decided --
+/// it overwrites what's under it -- and made by the event it follows. An
+/// event whose edges the decision set both is placed whole, and an overlap
+/// there is refused, as any other between decided events is. Returns each
+/// later piece's key, with what made it.
+fn split_free_events(facts: &mut Vec<Fact>) -> Vec<(String, Implied)> {
+    let mut implied: Vec<(String, Implied)> = Vec::new();
+    let mut pieces_made: Vec<Fact> = Vec::new();
+    for i in 0..facts.len() {
+        let fact = &facts[i];
+        let Some(id) = fact.base_id().map(str::to_string).filter(|_| !fact.default && (fact.free_start || fact.free_end)) else { continue };
+        let (start, end) = (fact.start, fact.end);
+        let mut within: Vec<&Fact> =
+            facts.iter().enumerate().filter(|&(j, o)| j != i && !o.default && o.end > o.start && o.start > start && o.end < end).map(|(_, o)| o).collect();
+        if within.is_empty() {
+            continue;
+        }
+        within.sort_by_key(|o| (o.start, o.end));
+        let mut pieces: Vec<(Moment, Moment, Option<&Fact>)> = Vec::new();
+        let mut cursor = start;
+        let mut after: Option<&Fact> = None;
+        for o in &within {
+            if o.start > cursor {
+                pieces.push((cursor, o.start, after));
+            }
+            if o.end > cursor {
+                cursor = o.end;
+                after = Some(o);
+            }
+        }
+        pieces.push((cursor, end, after));
+        let made: Vec<(String, Implied, Fact)> = pieces[1..]
+            .iter()
+            .enumerate()
+            .map(|(number, &(piece_start, piece_end, after))| {
+                let key = piece_key(&id, number + 2);
+                let by = after.expect("a later piece follows what split it");
+                let made = Implied { kind: ImpliedKind::Split, by: by.key.clone(), by_summary: by.event.summary.clone() };
+                let piece = Fact {
+                    key: key.clone(),
+                    start: piece_start,
+                    end: piece_end,
+                    event: Event { id: None, start: Some(piece_start), end: Some(piece_end), ..fact.event.clone() },
+                    base: None,
+                    reason: format!("{} -- the rest of {}", made.reason(), repr_opt(fact.event.summary.as_deref())),
+                    start_note: None,
+                    end_note: None,
+                    default: false,
+                    annotations: Vec::new(),
+                    fixed_description: fact.fixed_description,
+                    dropped_notes: None,
+                    created_key: Some(key.clone()),
+                    free_start: false,
+                    free_end: false,
+                };
+                (key, made, piece)
+            })
+            .collect();
+        let first_end = pieces[0].1;
+        let fact = &mut facts[i];
+        fact.end = first_end;
+        fact.event.end = Some(first_end);
+        fact.free_end = false;
+        for (key, made, piece) in made {
+            implied.push((key, made));
+            pieces_made.push(piece);
+        }
+    }
+    if !pieces_made.is_empty() {
+        facts.extend(pieces_made);
+        facts.sort_by_key(|f| (f.start, f.end));
+    }
+    implied
 }
 
 fn piece_key(event_id: &str, number: usize) -> String {

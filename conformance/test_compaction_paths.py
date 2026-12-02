@@ -488,9 +488,11 @@ async def test_refusals(session, plan):
     await session.call_error("get_proposal", proposal_id=pid + "x")
     await session.call_error("prepare_judgments", compaction_id=pid + "r1")
     extended = await session.call("amend_proposal", proposal_id=pid, revision=revision, through="2026-10-07T15:30:00-04:00", updates=[{"event": {"id": d5["Lunch"], "summary": "Lunch break", "location": "Park", "priority": 1}, "start_note": lunch}])
-    # What the user adds may not overlap what's decided; what isn't, it
-    # splits (or cuts, or covers).
-    await session.call_error("amend_proposal", proposal_id=pid, revision=extended["revision"], creates=[{"summary": "Nap", "start": "2026-10-05T12:40:00-04:00", "end": "2026-10-05T12:50:00-04:00"}])
+    # What the user adds may not overlap what's decided -- here, over the
+    # start the edit set (one wholly within a decided event with an edge
+    # left to the layer splits it instead); what isn't, it splits (or cuts,
+    # or covers).
+    await session.call_error("amend_proposal", proposal_id=pid, revision=extended["revision"], creates=[{"summary": "Nap", "start": "2026-10-05T12:20:00-04:00", "end": "2026-10-05T12:40:00-04:00"}])
     split = await session.call("amend_proposal", proposal_id=pid, revision=extended["revision"], creates=[{"summary": "Nap", "start": "2026-10-05T14:00:00-04:00", "end": "2026-10-05T14:30:00-04:00"}])
     assert [c["action"] for c in split["changes"] if c.get("implied_by")] == ["update", "create"]
     await session.call("amend_proposal", proposal_id=pid, revision=split["revision"], creates=[{"summary": "Nap", "start": "2026-10-05T19:30:00-04:00", "end": "2026-10-05T20:00:00-04:00"}], cancels=[{"event_id": d5["Afternoon work"], "counts_against_follow_through": True}])

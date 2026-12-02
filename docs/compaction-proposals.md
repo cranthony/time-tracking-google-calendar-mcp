@@ -53,8 +53,12 @@ Claude's decision on that event. The planner then works out the calendar
 writes, deterministically. The decided events are a layer over the
 calendar: an undecided event they run into is cut, one they run right
 over is covered (cancelled), and one they fall inside is split -- worked
-out again on every plan, never kept as an edit. Two decided events that
-overlap, or a change to history, are refused, as today.
+out again on every plan, never kept as an edit. A user's edge left
+unset stays the layer's: an edit of only one edge of an event keeps the
+other where the layer had it, cut by the decided events it runs into, and
+the event still split around the decided events wholly within it. Two
+decided events that otherwise overlap, or a change to history, are
+refused, as today.
 
 A covered event counts against follow-through, as a cancel does, unless
 the user answers that it doesn't: a `follow_through` entry in the ledger
