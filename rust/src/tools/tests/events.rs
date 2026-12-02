@@ -576,7 +576,7 @@ fn an_events_people_and_places_take_shares_of_it() {
 // -- goals -----------------------------------------------------------------------------
 
 fn with_goal(server: &Server, id: &str) {
-    server.ok("create_goal", json!({"goal": {"id": id, "title": format!("Goal {id}"), "deadline": {"at": "2026-12-01"}}}));
+    server.ok("create_goal", json!({"goal": {"id": id, "title": format!("Goal {id}"), "deadline": {"at": "2099-12-01"}}}));
 }
 
 #[test]
@@ -636,9 +636,9 @@ fn an_events_goals_are_cut_to_fit_it_once_shortened_and_deleted_goals_left_out()
 fn an_events_priority_is_the_highest_of_its_actions_and_its_goals() {
     let server = two();
     with_actions(&server, &[action("g1", "Focus", Some(2))]);
-    server.ok("create_goal", json!({"goal": {"id": "parent", "title": "Parent", "priority": 1, "deadline": {"at": "2026-12-01"}}}));
-    server.ok("create_goal", json!({"goal": {"id": "child1", "title": "Child", "parent_id": "parent", "deadline": {"at": "2026-12-01"}}}));
-    server.ok("create_goal", json!({"goal": {"id": "goal00", "title": "Urgent", "priority": 0, "deadline": {"at": "2026-12-01"}}}));
+    server.ok("create_goal", json!({"goal": {"id": "parent", "title": "Parent", "priority": 1, "deadline": {"at": "2099-12-01"}}}));
+    server.ok("create_goal", json!({"goal": {"id": "child1", "title": "Child", "parent_id": "parent", "deadline": {"at": "2099-12-01"}}}));
+    server.ok("create_goal", json!({"goal": {"id": "goal00", "title": "Urgent", "priority": 0, "deadline": {"at": "2099-12-01"}}}));
     let goals = json!([{"goal_id": "child1"}, {"goal_id": "goal00"}]);
     server.ok("update_event", json!({"updates": [{"event": {"id": "abc123", "action_ids": ["g1"], "goals": goals}}]}));
 

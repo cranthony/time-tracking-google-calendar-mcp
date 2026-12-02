@@ -2053,9 +2053,10 @@ pub fn get_proposal(app: &App, proposal_id: Option<String>, since_revision: Opti
 /// revision, never kept as an edit. An edge an update doesn't set stays
 /// where the plan had it, still cut by the decided events it runs into:
 /// an update of only the end of an event the layer cut keeps the start
-/// it was cut to, and follows what cut it. An end may run past `through`: what
-/// it runs over there is cut or covered too, and the proposal's
-/// `layer_end` moves there. An update or create that puts an event past
+/// it was cut to, and follows what cut it; and one the layer split stays
+/// split around the decided events wholly within it. An end may run past
+/// `through`: what it runs over there is cut or covered too, and the
+/// proposal's `layer_end` moves there. An update or create that puts an event past
 /// the proposal's events takes in the events it lands among as the
 /// proposal's; what nothing reaches stays outside. An event that starts after now
 /// hasn't happened: it records no facts (one moved there loses those it
