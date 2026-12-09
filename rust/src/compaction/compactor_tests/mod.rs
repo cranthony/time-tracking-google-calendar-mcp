@@ -29,6 +29,7 @@ mod proposal_notes;
 mod proposals;
 mod recap;
 mod several_days;
+mod through;
 mod trait_examples;
 mod trait_facts;
 
@@ -80,6 +81,8 @@ pub struct DryRun {
     pub fact_summaries: Vec<ProposedSummary>,
     pub goal_changes: Vec<GoalChange>,
     pub trait_examples: Vec<crate::stores::trait_examples::TraitExample>,
+    /// Where the round runs to, when not now.
+    pub through: Option<Moment>,
 }
 
 /// What `amend` takes: the user's edits.
@@ -218,7 +221,11 @@ impl Setup {
     }
 
     pub fn prepare(&self) -> CompactionContext {
-        self.call(|c| c.prepare()).unwrap()
+        self.call(|c| c.prepare(None)).unwrap()
+    }
+
+    pub fn try_prepare_through(&self, through: Moment) -> anyhow::Result<CompactionContext> {
+        self.call(|c| c.prepare(Some(through)))
     }
 
     pub fn try_dry_run(&self, decisions: Vec<EventDecision>, options: DryRun) -> anyhow::Result<CompactionResult> {
@@ -236,6 +243,7 @@ impl Setup {
                 options.fact_summaries,
                 options.goal_changes,
                 options.trait_examples,
+                options.through,
             )
         })
     }

@@ -10,9 +10,11 @@ requirement: a day with no notes is proposed as planned.
 
 A scheduled Claude routine drives it. Each run, in order: makes pending
 judgments; finishes a confirmed proposal whose apply failed; revises a
-proposal with open feedback; extends a proposal awaiting review to now;
-or, with none open, proposes one from the last confirmed time to now. A
-conversation with Claude can do any of these sooner.
+proposal with open feedback; extends a proposal awaiting review to now
+(or, one asked to run to a time, keeps it there); or, with none open,
+proposes one from the last confirmed time to now. A conversation with
+Claude can do any of these sooner, or propose one only so far (through
+yesterday, say: compact_notes' `through`).
 
 ## Terms
 
@@ -153,6 +155,11 @@ rules below say what happens then. A refused call writes nothing.
 - Returns the window from the last applied `through` to now, with or
   without notes, and its events and timeline as today. At most a week:
   a longer gap takes more than one proposal.
+- `through` (optional) ends the window there instead of now: no later
+  than now, after the last applied `through` (else refused, `future` or
+  `compacted`), and with a proposal open, no earlier than its `through`
+  (`not_extended`). Without it, an open proposal asked to run to a time
+  (`proposal.requested_through`) is prepared to that time.
 - A *historical note* -- one timestamped before the last applied `through` --
   doesn't move the window. It's one of the window's notes, and the
   settled event it falls within is offered too, first, `revisited`:
@@ -228,6 +235,13 @@ has a key.
   twice or not shaped as an id. One the user settled is ignored, not
   checked.
 
+- `through` (optional) plans it to that time instead of now, as
+  `prepare_compaction` takes it, and the revision keeps it as
+  `requested_through`: later revisions (Claude's without a `through`,
+  the user's, the server's) run to it, not now, until a later `through`
+  moves it -- Claude's, or the user's extension (`amend_proposal`'s
+  `through`, which moves it when the proposal has one). A proposal
+  started without one runs to now, as before.
 - `dry_run=False` is removed: Claude can't apply anything.
 - With no proposal open, starts one (revision 1). With one open, a call
   without its `proposal_id` is refused.
@@ -250,7 +264,8 @@ as it is now:
 
 - `id`, `revision`, `state` (`awaiting_review`, `awaiting_claude`,
   `applying`, `applied`, `abandoned`), `window_start`, `through`, `by`,
-  `reason`, `created`.
+  `reason`, `created`. `requested_through` when it was asked to run to a
+  time rather than now.
 - `events`: every event of its days, as the revision leaves them: `id`
   (event id or key), `summary`, `start`, `end`, `description`,
   `location`, `priority`, `action_ids`, `facts`, `status` (`on_schedule`, `adjusted`, `new`,

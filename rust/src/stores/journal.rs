@@ -110,6 +110,11 @@ pub struct RevisionMeta {
     pub settled: Vec<String>,
     pub judge_also: Vec<Value>,
     pub claude_through: Option<Moment>,
+    /// The time the proposal was asked to run to (compact_notes'
+    /// `through`), when not now: Claude's revisions keep to it rather than
+    /// running on to now, until it's moved (by Claude's `through`, or the
+    /// user's extension). None for a proposal that runs to now.
+    pub requested_through: Option<Moment>,
     pub claude_recap: Option<Value>,
     pub recap_revision: Option<i64>,
     /// The trait fact summaries Claude rewrote: [{person_id, fact, summary}].
@@ -165,6 +170,9 @@ impl RevisionMeta {
         if let Some(through) = &self.claude_through {
             out.insert("claude_through".into(), json!(py::isoformat(through)));
         }
+        if let Some(through) = &self.requested_through {
+            out.insert("requested_through".into(), json!(py::isoformat(through)));
+        }
         if let Some(recap) = &self.claude_recap {
             out.insert("claude_recap".into(), recap.clone());
         }
@@ -205,6 +213,10 @@ impl RevisionMeta {
             settled: strings(detail.get("settled")),
             judge_also: detail.get("judge_also").and_then(Value::as_array).cloned().unwrap_or_default(),
             claude_through: match text("claude_through").filter(|t| !t.is_empty()) {
+                Some(t) => Some(parse_iso(t, None)?),
+                None => None,
+            },
+            requested_through: match text("requested_through").filter(|t| !t.is_empty()) {
                 Some(t) => Some(parse_iso(t, None)?),
                 None => None,
             },

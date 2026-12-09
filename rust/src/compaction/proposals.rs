@@ -486,6 +486,9 @@ pub struct Proposal {
     pub reason: String,
     pub created: Moment,
     pub claude_through: Option<Moment>,
+    /// The time it was asked to run to, when not now (see
+    /// RevisionMeta::requested_through).
+    pub requested_through: Option<Moment>,
     pub events: Option<Vec<ProposalEvent>>,
     pub problem: Option<String>,
     pub notes: Vec<ProposalNote>,
@@ -568,6 +571,9 @@ impl Proposal {
         out.insert("reason".into(), json!(self.reason));
         out.insert("created".into(), json!(py::pydantic_datetime(&self.created)));
         out.insert("claude_through".into(), when(&self.claude_through));
+        if let Some(t) = &self.requested_through {
+            out.insert("requested_through".into(), json!(py::pydantic_datetime(t)));
+        }
         out.insert(
             "events".into(),
             self.events.as_ref().map(|e| Value::Array(e.iter().map(ProposalEvent::to_json).collect())).unwrap_or(Value::Null),
@@ -642,6 +648,8 @@ pub struct ProposalContext {
     pub user_seq: i64,
     pub through: Moment,
     pub layer_end: Moment,
+    /// The time it was asked to run to, when not now.
+    pub requested_through: Option<Moment>,
     pub updates: Vec<Value>,
     pub creates: Vec<Value>,
     pub cancels: Vec<Value>,
@@ -675,6 +683,9 @@ impl ProposalContext {
         out.insert("user_seq".into(), json!(self.user_seq));
         out.insert("through".into(), json!(py::pydantic_datetime(&self.through)));
         out.insert("layer_end".into(), json!(py::pydantic_datetime(&self.layer_end)));
+        if let Some(t) = &self.requested_through {
+            out.insert("requested_through".into(), json!(py::pydantic_datetime(t)));
+        }
         out.insert("updates".into(), json!(self.updates));
         out.insert("creates".into(), json!(self.creates));
         out.insert("cancels".into(), json!(self.cancels));

@@ -465,6 +465,34 @@ impl NoteCompactor {
         determinism::now()
     }
 
+    /// Where a round runs to: the `through` asked for; else, with a
+    /// proposal open (`open`: its id, how far it runs, and the time it was
+    /// asked to run to), that time; else now. A `through` can't be after
+    /// now, nor at or before the last compaction (which settled what came
+    /// before it), nor cut an open proposal short.
+    fn round_through(&self, given: Option<Moment>, open: Option<(&str, Moment, Option<Moment>)>, now: Moment) -> anyhow::Result<Moment> {
+        let Some(given) = given else {
+            return Ok(open.and_then(|(_, _, requested)| requested).unwrap_or(now));
+        };
+        if given > now {
+            return Err(ce(format!("through {} is after now ({}): compaction records the past", iso(&given), iso(&now)), "future"));
+        }
+        if let Some(last) = self.journal.last_stamped_now()? {
+            if given <= last {
+                return Err(ce(
+                    format!("through {} isn't after the last compaction ({}), which settled what came before it", iso(&given), iso(&last)),
+                    "compacted",
+                ));
+            }
+        }
+        if let Some((id, runs_to, _)) = open {
+            if given < runs_to {
+                return Err(ce(format!("proposal {id} runs to {}: it can only be extended, not cut short", iso(&runs_to)), "not_extended"));
+            }
+        }
+        Ok(given)
+    }
+
     fn tree(&self) -> anyhow::Result<Option<ActionTree>> {
         match &self.actions {
             Some(a) => Ok(Some(a.tree()?)),
@@ -483,7 +511,9 @@ impl NoteCompactor {
             .collect())
     }
 
-    pub fn prepare(&self) -> anyhow::Result<CompactionContext> {
+    /// prepare_compaction: the span from the last compaction to `through`
+    /// (see `round_through`).
+    pub fn prepare(&self, through: Option<Moment>) -> anyhow::Result<CompactionContext> {
         self.prefetch_tabs(true)?;
         let pending = self.judgments_pending()?;
         self.journal.garbage_collect()?;
@@ -493,7 +523,9 @@ impl NoteCompactor {
             None => None,
         };
         let proposal = self.proposal_context()?;
-        let (day, remaining) = self.walk(self.clock(), &[], MAX_DAYS)?;
+        let open = proposal.as_ref().map(|p| (p.id.as_str(), p.through, p.requested_through));
+        let through = self.round_through(through, open, self.clock())?;
+        let (day, remaining) = self.walk(through, &[], MAX_DAYS)?;
         let Some(day) = day else {
             return Ok(CompactionContext { open_compaction: open_id, judgments_pending: pending, proposal, ..Default::default() });
         };
@@ -842,6 +874,7 @@ impl NoteCompactor {
         fact_summaries: Vec<ProposedSummary>,
         goal_changes: Vec<GoalChange>,
         trait_examples: Vec<TraitExample>,
+        through: Option<Moment>,
     ) -> anyhow::Result<CompactionResult> {
         self.prefetch_tabs(true)?;
         self.journal.garbage_collect()?;
@@ -891,6 +924,11 @@ impl NoteCompactor {
                 feedback_rows = self.journal.feedback(&proposal)?;
             }
         }
+        // How far this revision runs: the `through` asked for, else the
+        // one the proposal was asked to run to, else now.
+        let requested_through = through.or(meta.as_ref().and_then(|m| m.requested_through));
+        let open = current.as_ref().map(|days| (proposal.as_str(), days.last().unwrap().now, meta.as_ref().and_then(|m| m.requested_through)));
+        let now = self.round_through(through, open, now)?;
         let (answered, replaced) = self.answers(&proposal, &replies, &feedback_rows, &edit_rows, base_meta.as_ref())?;
         let edits: Vec<UserEdit> = edit_rows.iter().filter(|(row, _)| !replaced.contains(row)).map(|(_, e)| e.clone()).collect();
         let early = merge(&proposal, &[], &edits, MergeOptions::default());
@@ -975,7 +1013,7 @@ impl NoteCompactor {
             proposal: proposal.clone(),
             revision: revision_number,
             window_start: Some(walked[0].day.compaction_window_start),
-            created: Some(now),
+            created: Some(self.clock()),
             base: revision,
             user_seq: edit_rows.iter().map(|(_, e)| e.seq).max().unwrap_or(0),
             by: "claude".into(),
@@ -997,6 +1035,7 @@ impl NoteCompactor {
             settled: settled_sorted,
             judge_also: meta.as_ref().map(|m| m.judge_also.clone()).unwrap_or_default(),
             claude_through: Some(walked.last().unwrap().day.now),
+            requested_through,
             claude_recap: recap.as_ref().map(Recap::to_json_dict),
             recap_revision: recap.as_ref().map(|_| revision_number),
             claude_fact_summaries: ProposedSummary::all_to_json(&fact_summaries),
@@ -1278,6 +1317,7 @@ impl NoteCompactor {
             user_seq: meta.user_seq,
             through: current.last().unwrap().now,
             layer_end: stored_layer_end(&current),
+            requested_through: meta.requested_through,
             updates,
             creates,
             cancels,
@@ -1373,6 +1413,7 @@ impl NoteCompactor {
             through: current.last().unwrap().now,
             layer_end: stored_layer_end(current),
             claude_through: Some(meta.claude_through.unwrap_or(current.last().unwrap().now)),
+            requested_through: meta.requested_through,
             by: meta.by.clone(),
             reason: meta.reason.clone(),
             created: meta.created(),
@@ -1758,6 +1799,10 @@ impl NoteCompactor {
         new_meta.revision = meta.revision + 1;
         new_meta.window_start = Some(walked[0].day.compaction_window_start);
         new_meta.created = Some(now);
+        if extended && meta.requested_through.is_some() {
+            // Asked to run to a time, it keeps to the one the user extended it to.
+            new_meta.requested_through = Some(through);
+        }
         new_meta.base = Some(revision);
         new_meta.user_seq = seq;
         new_meta.by = "user".into();
