@@ -13,6 +13,7 @@
     "created_id": "co2yzn",
     "goal": {
      "activate_when": null,
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": null,
@@ -37,6 +38,7 @@
       }
      ],
      "id": "co2yzn",
+     "ongoing": null,
      "parent_id": null,
      "path": [],
      "priority": null,
@@ -50,7 +52,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"goal\": {\n    \"id\": \"co2yzn\",\n    \"title\": \"Learn Rust\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2026-12-01\"\n    },\n    \"due\": \"2026-12-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2026-12-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"co2yzn\"\n}",
+   "text": "{\n  \"goal\": {\n    \"id\": \"co2yzn\",\n    \"title\": \"Learn Rust\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2026-12-01\"\n    },\n    \"due\": \"2026-12-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2026-12-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"ongoing\": null,\n    \"also_serves\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"co2yzn\"\n}",
    "tool": "create_goal"
   },
   {
@@ -357,6 +359,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -467,6 +471,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ]
       ]
@@ -529,6 +535,8 @@
         "",
         "active",
         "[{\"status\":\"active\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-12-01\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -1300,6 +1308,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -1337,6 +1347,8 @@
         "[{\"id\":\"what_matters\",\"name\":\"What matters\",\"summary_prompt\":\"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\"log_prompt\":\"What changed in what matters to them, and what in the event showed it.\"}]",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1345,6 +1357,8 @@
         "active",
         "Do what I said I would, and keep contact going -- reliable to myself too.",
         "[{\"kind\":\"continuity\",\"last_within_days\":14,\"next_within_days\":14},{\"kind\":\"follow_through\"},{\"kind\":\"count\",\"target\":1,\"interval_days\":14,\"zero_at_days\":30,\"noun\":\"meetings\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -1361,6 +1375,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1373,6 +1389,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1381,6 +1399,8 @@
         "active",
         "Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.",
         "[{\"kind\":\"judgment\",\"rubric\":\"How much effort and attention did I give them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]},{\"kind\":\"judgment\",\"engagement_type\":\"for\",\"rubric\":\"How much effort did I put into doing this for them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2165,6 +2185,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -2265,6 +2287,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ],
        [
@@ -2280,6 +2304,8 @@
         "",
         "active",
         "[{\"status\":\"active\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-12-01\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2365,6 +2391,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ],
        [

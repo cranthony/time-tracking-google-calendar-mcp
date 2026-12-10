@@ -13,6 +13,7 @@
     "created_id": "co2yzn",
     "goal": {
      "activate_when": null,
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": null,
@@ -37,6 +38,7 @@
       }
      ],
      "id": "co2yzn",
+     "ongoing": null,
      "parent_id": null,
      "path": [],
      "priority": null,
@@ -50,7 +52,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"goal\": {\n    \"id\": \"co2yzn\",\n    \"title\": \"Run a marathon\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2026-12-01\"\n    },\n    \"due\": \"2026-12-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2026-12-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"co2yzn\"\n}",
+   "text": "{\n  \"goal\": {\n    \"id\": \"co2yzn\",\n    \"title\": \"Run a marathon\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2026-12-01\"\n    },\n    \"due\": \"2026-12-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2026-12-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"ongoing\": null,\n    \"also_serves\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"co2yzn\"\n}",
    "tool": "create_goal"
   },
   {
@@ -68,6 +70,7 @@
     "created_id": "3dnjav",
     "goal": {
      "activate_when": null,
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": null,
@@ -92,6 +95,7 @@
       }
      ],
      "id": "3dnjav",
+     "ongoing": null,
      "parent_id": "co2yzn",
      "path": [
       "Run a marathon"
@@ -107,7 +111,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"goal\": {\n    \"id\": \"3dnjav\",\n    \"title\": \"Run a half first\",\n    \"parent_id\": \"co2yzn\",\n    \"required\": true,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2026-11-01\"\n    },\n    \"due\": \"2026-11-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2026-11-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [\n      \"Run a marathon\"\n    ],\n    \"habit_id\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"3dnjav\"\n}",
+   "text": "{\n  \"goal\": {\n    \"id\": \"3dnjav\",\n    \"title\": \"Run a half first\",\n    \"parent_id\": \"co2yzn\",\n    \"required\": true,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2026-11-01\"\n    },\n    \"due\": \"2026-11-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2026-11-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [\n      \"Run a marathon\"\n    ],\n    \"habit_id\": null,\n    \"ongoing\": null,\n    \"also_serves\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"3dnjav\"\n}",
    "tool": "create_goal"
   },
   {
@@ -151,6 +155,7 @@
     "goals": [
      {
       "activate_when": null,
+      "also_serves": null,
       "attribution_hints": null,
       "background_color": null,
       "closed_at": "2026-10-07T15:30:00-04:00",
@@ -180,6 +185,7 @@
        }
       ],
       "id": "3dnjav",
+      "ongoing": null,
       "parent_id": "co2yzn",
       "path": [
        "Run a marathon"
@@ -195,6 +201,7 @@
      },
      {
       "activate_when": null,
+      "also_serves": null,
       "attribution_hints": null,
       "background_color": null,
       "closed_at": "2026-10-07T15:30:00-04:00",
@@ -224,6 +231,7 @@
        }
       ],
       "id": "co2yzn",
+      "ongoing": null,
       "parent_id": null,
       "path": [],
       "priority": null,
@@ -238,7 +246,7 @@
     ]
    },
    "is_error": false,
-   "text": "{\n  \"goals\": [\n    {\n      \"id\": \"3dnjav\",\n      \"title\": \"Run a half first\",\n      \"parent_id\": \"co2yzn\",\n      \"required\": true,\n      \"priority\": null,\n      \"background_color\": null,\n      \"effective_color\": null,\n      \"sort_order\": null,\n      \"expected_minutes\": null,\n      \"deadline\": {\n        \"at\": \"2026-11-01\"\n      },\n      \"due\": \"2026-11-01\",\n      \"activate_when\": null,\n      \"expected_start\": null,\n      \"status\": \"missed\",\n      \"history\": [\n        {\n          \"status\": \"active\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-11-01\"\n        },\n        {\n          \"status\": \"missed\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-11-01\"\n        }\n      ],\n      \"description\": null,\n      \"description_format\": null,\n      \"definition_of_done\": null,\n      \"definition_of_done_format\": null,\n      \"attribution_hints\": null,\n      \"with_ids\": null,\n      \"for_ids\": null,\n      \"path\": [\n        \"Run a marathon\"\n      ],\n      \"habit_id\": null,\n      \"started_at\": \"2026-10-07T15:30:00-04:00\",\n      \"closed_at\": \"2026-10-07T15:30:00-04:00\",\n      \"version\": 2\n    },\n    {\n      \"id\": \"co2yzn\",\n      \"title\": \"Run a marathon\",\n      \"parent_id\": null,\n      \"required\": null,\n      \"priority\": null,\n      \"background_color\": null,\n      \"effective_color\": null,\n      \"sort_order\": null,\n      \"expected_minutes\": null,\n      \"deadline\": {\n        \"at\": \"2026-12-01\"\n      },\n      \"due\": \"2026-12-01\",\n      \"activate_when\": null,\n      \"expected_start\": null,\n      \"status\": \"done\",\n      \"history\": [\n        {\n          \"status\": \"active\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-12-01\"\n        },\n        {\n          \"status\": \"done\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-12-01\"\n        }\n      ],\n      \"description\": null,\n      \"description_format\": null,\n      \"definition_of_done\": null,\n      \"definition_of_done_format\": null,\n      \"attribution_hints\": null,\n      \"with_ids\": null,\n      \"for_ids\": null,\n      \"path\": [],\n      \"habit_id\": null,\n      \"started_at\": \"2026-10-07T15:30:00-04:00\",\n      \"closed_at\": \"2026-10-07T15:30:00-04:00\",\n      \"version\": 2\n    }\n  ],\n  \"deleted_ids\": []\n}",
+   "text": "{\n  \"goals\": [\n    {\n      \"id\": \"3dnjav\",\n      \"title\": \"Run a half first\",\n      \"parent_id\": \"co2yzn\",\n      \"required\": true,\n      \"priority\": null,\n      \"background_color\": null,\n      \"effective_color\": null,\n      \"sort_order\": null,\n      \"expected_minutes\": null,\n      \"deadline\": {\n        \"at\": \"2026-11-01\"\n      },\n      \"due\": \"2026-11-01\",\n      \"activate_when\": null,\n      \"expected_start\": null,\n      \"status\": \"missed\",\n      \"history\": [\n        {\n          \"status\": \"active\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-11-01\"\n        },\n        {\n          \"status\": \"missed\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-11-01\"\n        }\n      ],\n      \"description\": null,\n      \"description_format\": null,\n      \"definition_of_done\": null,\n      \"definition_of_done_format\": null,\n      \"attribution_hints\": null,\n      \"with_ids\": null,\n      \"for_ids\": null,\n      \"path\": [\n        \"Run a marathon\"\n      ],\n      \"habit_id\": null,\n      \"ongoing\": null,\n      \"also_serves\": null,\n      \"started_at\": \"2026-10-07T15:30:00-04:00\",\n      \"closed_at\": \"2026-10-07T15:30:00-04:00\",\n      \"version\": 2\n    },\n    {\n      \"id\": \"co2yzn\",\n      \"title\": \"Run a marathon\",\n      \"parent_id\": null,\n      \"required\": null,\n      \"priority\": null,\n      \"background_color\": null,\n      \"effective_color\": null,\n      \"sort_order\": null,\n      \"expected_minutes\": null,\n      \"deadline\": {\n        \"at\": \"2026-12-01\"\n      },\n      \"due\": \"2026-12-01\",\n      \"activate_when\": null,\n      \"expected_start\": null,\n      \"status\": \"done\",\n      \"history\": [\n        {\n          \"status\": \"active\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-12-01\"\n        },\n        {\n          \"status\": \"done\",\n          \"at\": \"2026-10-07T15:30:00-04:00\",\n          \"deadline\": \"2026-12-01\"\n        }\n      ],\n      \"description\": null,\n      \"description_format\": null,\n      \"definition_of_done\": null,\n      \"definition_of_done_format\": null,\n      \"attribution_hints\": null,\n      \"with_ids\": null,\n      \"for_ids\": null,\n      \"path\": [],\n      \"habit_id\": null,\n      \"ongoing\": null,\n      \"also_serves\": null,\n      \"started_at\": \"2026-10-07T15:30:00-04:00\",\n      \"closed_at\": \"2026-10-07T15:30:00-04:00\",\n      \"version\": 2\n    }\n  ],\n  \"deleted_ids\": []\n}",
    "tool": "update_goals"
   },
   {
@@ -257,6 +265,7 @@
    "content": [
     {
      "activate_when": null,
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": "2026-10-07T15:30:00-04:00",
@@ -286,6 +295,7 @@
       }
      ],
      "id": "3dnjav",
+     "ongoing": null,
      "parent_id": "co2yzn",
      "path": [
       "Run a marathon"
@@ -301,7 +311,7 @@
     }
    ],
    "is_error": false,
-   "text": "{\n  \"id\": \"3dnjav\",\n  \"title\": \"Run a half first\",\n  \"parent_id\": \"co2yzn\",\n  \"required\": true,\n  \"priority\": null,\n  \"background_color\": null,\n  \"effective_color\": null,\n  \"sort_order\": null,\n  \"expected_minutes\": null,\n  \"deadline\": {\n    \"at\": \"2026-11-01\"\n  },\n  \"due\": \"2026-11-01\",\n  \"activate_when\": null,\n  \"expected_start\": null,\n  \"status\": \"missed\",\n  \"history\": [\n    {\n      \"status\": \"active\",\n      \"at\": \"2026-10-07T15:30:00-04:00\",\n      \"deadline\": \"2026-11-01\"\n    },\n    {\n      \"status\": \"missed\",\n      \"at\": \"2026-10-07T15:30:00-04:00\",\n      \"deadline\": \"2026-11-01\"\n    }\n  ],\n  \"description\": null,\n  \"description_format\": null,\n  \"definition_of_done\": null,\n  \"definition_of_done_format\": null,\n  \"attribution_hints\": null,\n  \"with_ids\": null,\n  \"for_ids\": null,\n  \"path\": [\n    \"Run a marathon\"\n  ],\n  \"habit_id\": null,\n  \"started_at\": \"2026-10-07T15:30:00-04:00\",\n  \"closed_at\": \"2026-10-07T15:30:00-04:00\",\n  \"version\": 2\n}",
+   "text": "{\n  \"id\": \"3dnjav\",\n  \"title\": \"Run a half first\",\n  \"parent_id\": \"co2yzn\",\n  \"required\": true,\n  \"priority\": null,\n  \"background_color\": null,\n  \"effective_color\": null,\n  \"sort_order\": null,\n  \"expected_minutes\": null,\n  \"deadline\": {\n    \"at\": \"2026-11-01\"\n  },\n  \"due\": \"2026-11-01\",\n  \"activate_when\": null,\n  \"expected_start\": null,\n  \"status\": \"missed\",\n  \"history\": [\n    {\n      \"status\": \"active\",\n      \"at\": \"2026-10-07T15:30:00-04:00\",\n      \"deadline\": \"2026-11-01\"\n    },\n    {\n      \"status\": \"missed\",\n      \"at\": \"2026-10-07T15:30:00-04:00\",\n      \"deadline\": \"2026-11-01\"\n    }\n  ],\n  \"description\": null,\n  \"description_format\": null,\n  \"definition_of_done\": null,\n  \"definition_of_done_format\": null,\n  \"attribution_hints\": null,\n  \"with_ids\": null,\n  \"for_ids\": null,\n  \"path\": [\n    \"Run a marathon\"\n  ],\n  \"habit_id\": null,\n  \"ongoing\": null,\n  \"also_serves\": null,\n  \"started_at\": \"2026-10-07T15:30:00-04:00\",\n  \"closed_at\": \"2026-10-07T15:30:00-04:00\",\n  \"version\": 2\n}",
    "tool": "get_goals"
   }
  ],
@@ -423,6 +433,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -533,6 +545,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ]
       ]
@@ -605,6 +619,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ]
       ]
@@ -645,6 +661,8 @@
         "",
         "active",
         "[{\"status\":\"active\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-11-01\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -705,6 +723,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "2"
        ],
        [
@@ -720,6 +740,8 @@
         "",
         "missed",
         "[{\"status\":\"active\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-11-01\"},{\"status\":\"missed\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-11-01\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -810,6 +832,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -855,6 +879,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ],
        [
@@ -880,6 +906,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "2"
        ],
        [
@@ -895,6 +923,8 @@
         "",
         "missed",
         "[{\"status\":\"active\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-11-01\"},{\"status\":\"missed\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2026-11-01\"}]",
+        "",
+        "",
         "",
         "",
         "",

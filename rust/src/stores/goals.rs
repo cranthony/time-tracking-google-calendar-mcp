@@ -31,8 +31,10 @@ use std::sync::Arc;
 pub const GOAL_STATUSES: [&str; 5] = ["inactive", "active", "done", "missed", "obsolete"];
 pub const DEFAULT_STATUSES: [&str; 2] = ["inactive", "active"];
 pub const MAX_TITLE_LENGTH: usize = 200;
-pub const CLEARABLE_FIELDS: [&str; 16] = [
+pub const CLEARABLE_FIELDS: [&str; 18] = [
     "parent_id",
+    "ongoing",
+    "also_serves",
     "required",
     "priority",
     "background_color",
@@ -335,6 +337,13 @@ pub struct Goal {
     /// The habit it was made from, for one of its periods (see
     /// habit_goals): set by the server, never given.
     pub habit_id: Option<String>,
+    /// Whether it's ongoing: a why that's never finished -- no deadline,
+    /// never done or missed, only set aside (inactive) or retired
+    /// (obsolete). Its parent, if it has one, is ongoing too.
+    pub ongoing: Option<bool>,
+    /// The other goals it also serves, besides its parent (ids): each
+    /// another reason it's done, shown with it but not over it.
+    pub also_serves: Option<Vec<String>>,
     /// Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.
     pub version: Option<i64>,
 }
@@ -379,6 +388,8 @@ pub struct ListedGoal {
     /// The habit whose recurring goal it is, for one of its periods (its
     /// id is the habit's and the period's start: "<habit id>_2026-11-01").
     pub habit_id: Option<String>,
+    pub ongoing: Option<bool>,
+    pub also_serves: Option<Vec<String>>,
     pub started_at: Option<DateTimeText>,
     pub closed_at: Option<DateTimeText>,
     pub version: Option<i64>,
@@ -1035,6 +1046,14 @@ impl Goals {
                 goal.deadline_rule = None;
                 changed = true;
             }
+            // A goal it also served, deleted, is no longer one.
+            if let Some(also) = goal.also_serves.as_mut() {
+                let before = also.len();
+                also.retain(|id| !deleted.iter().any(|d| d == id.trim()));
+                if also.len() != before {
+                    changed = true;
+                }
+            }
             if changed {
                 touched.extend(goal.id.clone());
             }
@@ -1064,6 +1083,12 @@ impl Goals {
                 after.deadline_rule = None;
             }
             after.deadline_offset_minutes = None;
+            // Made ongoing, it has no deadline, and waits for nothing.
+            if edit.goal.ongoing == Some(true) && before.ongoing != Some(true) {
+                after.deadline = None;
+                after.deadline_rule = None;
+                after.activate_when = None;
+            }
             if edit.goal.history.is_none() && after.status != before.status {
                 if let Some(status) = after.status {
                     after.history.get_or_insert_with(Vec::new).push(StatusChange { status, at: now.clone(), deadline: None, note: edit.status_note.clone() });
@@ -1331,12 +1356,15 @@ pub fn goal_problems(goals: &[Goal], zone: &Tz) -> Vec<(Vec<String>, String)> {
             problems.push((me.clone(), format!("{name}'s status must be one of {}", GOAL_STATUSES.join(", "))));
             continue;
         };
+        let ongoing = goal.ongoing == Some(true);
         problems.extend(rule_problems(goal, goals).into_iter().map(|p| (me.clone(), format!("{name}'s deadline {p}"))));
         problems.extend(trigger_problems(goal, goals, status).into_iter().map(|p| (me.clone(), format!("{name}'s activate_when {p}"))));
-        if status == GoalStatus::Active && set(goal.deadline.as_deref()).is_none() {
+        problems.extend(ongoing_problems(goal, goals, status).into_iter().map(|(ids, p)| (ids, format!("{name} {p}"))));
+        problems.extend(also_serves_problems(goal, goals).into_iter().map(|(ids, p)| (ids, format!("{name}'s also_serves {p}"))));
+        if !ongoing && status == GoalStatus::Active && set(goal.deadline.as_deref()).is_none() {
             problems.push((me.clone(), format!("{name} is active, so it needs a deadline")));
         }
-        if status == GoalStatus::Inactive && set(goal.deadline.as_deref()).is_none() && goal.deadline_rule.is_none() {
+        if !ongoing && status == GoalStatus::Inactive && set(goal.deadline.as_deref()).is_none() && goal.deadline_rule.is_none() {
             problems.push((
                 me.clone(),
                 format!("{name} needs a deadline, to have when it starts: a date, or one measured from its start, its parent's deadline or another goal's"),
@@ -1398,6 +1426,96 @@ pub fn goal_problems(goals: &[Goal], zone: &Tz) -> Vec<(Vec<String>, String)> {
                 }
             }
         }
+    }
+    problems
+}
+
+/// What's wrong with `goal`, `status`, being ongoing, or with its
+/// deadline measured from an ongoing parent's: each with the ids of the
+/// goals it's about.
+fn ongoing_problems(goal: &Goal, goals: &[Goal], status: GoalStatus) -> Vec<(Vec<String>, String)> {
+    let me = goal.id.clone().unwrap_or_default();
+    let mut problems = Vec::new();
+    let parent = parent_of(goals, goal);
+    let parent_ongoing = parent.is_some_and(|p| p.ongoing == Some(true));
+    let both = || vec![me.clone(), parent.and_then(|p| p.id.clone()).unwrap_or_default()];
+    if goal.ongoing != Some(true) {
+        if parent_ongoing && !status.is_closed() {
+            if goal.deadline_rule.as_ref().is_some_and(|r| r.before_parent.is_some()) {
+                problems.push((both(), "has a deadline measured from its parent's, but its parent is ongoing, with no deadline: give it a date, or measure it from something else".to_string()));
+            }
+            if goal.activate_when.as_ref().and_then(|w| w.after.as_ref()).is_some_and(|a| a.iter().any(|t| t.before_parent.is_some())) {
+                problems.push((both(), "waits for a time before its parent's deadline, but its parent is ongoing, with no deadline: wait for something else".to_string()));
+            }
+        }
+        return problems;
+    }
+    let mine = || vec![me.clone()];
+    if set(goal.deadline.as_deref()).is_some() || goal.deadline_rule.is_some() {
+        problems.push((mine(), "is ongoing, so it has no deadline: clear its deadline, or make it not ongoing".to_string()));
+    }
+    if goal.activate_when.is_some() {
+        problems.push((mine(), "is ongoing, so it waits for nothing (activate_when): set it active or inactive by hand".to_string()));
+    }
+    if matches!(status, GoalStatus::Done | GoalStatus::Missed) {
+        problems.push((mine(), format!("is ongoing, so it's never {}: retire it as obsolete, or make it not ongoing", status.text())));
+    }
+    if set(goal.habit_id.as_deref()).is_some() {
+        problems.push((mine(), "is a habit's goal for one period, so it can't be ongoing".to_string()));
+    }
+    if let Some(parent) = parent.filter(|_| !parent_ongoing) {
+        problems.push((both(), format!("is ongoing, so its parent must be ongoing too: {} has an end, and can't be the why of what doesn't", label(parent))));
+    }
+    problems
+}
+
+/// What's wrong with the goals `goal` also serves: each with the ids of
+/// the goals it's about.
+fn also_serves_problems(goal: &Goal, goals: &[Goal]) -> Vec<(Vec<String>, String)> {
+    let me = goal.id.clone().unwrap_or_default();
+    let mut problems = Vec::new();
+    let mut seen: Vec<&str> = Vec::new();
+    for id in goal.also_serves.as_deref().unwrap_or_default() {
+        let id = id.trim();
+        if seen.contains(&id) {
+            problems.push((vec![me.clone()], format!("names {} twice", py::repr(id))));
+            continue;
+        }
+        seen.push(id);
+        if Some(id) == goal.id.as_deref() {
+            problems.push((vec![me.clone()], "can't name the goal itself".to_string()));
+        } else if Some(id) == set(goal.parent_id.as_deref()) {
+            problems.push((vec![me.clone()], format!("names {}, its parent, which it serves already", py::repr(id))));
+        } else if by_id(goals, id).is_none() {
+            problems.push((vec![me.clone(), id.to_string()], format!("names {}, which isn't a goal (get_goals lists them)", py::repr(id))));
+        }
+    }
+    problems
+}
+
+/// Every goal's id, to check what a habit or trait serves against.
+pub type GoalIds = Arc<dyn Fn() -> anyhow::Result<Vec<String>> + Send + Sync>;
+
+/// What's wrong with the goals `owner` (a habit or trait, as named in
+/// the problems) serves, and also serves, given every goal's id.
+pub fn serves_problems(owner: &str, serves: Option<&str>, also_serves: Option<&[String]>, goal_ids: &[String]) -> Vec<String> {
+    let mut problems = Vec::new();
+    let known = |id: &str| goal_ids.iter().any(|g| g == id);
+    if let Some(id) = serves.map(str::trim).filter(|i| !i.is_empty()) {
+        if !known(id) {
+            problems.push(format!("{owner}'s serves {} isn't a goal (get_goals lists them)", py::repr(id)));
+        }
+    }
+    let mut seen: Vec<&str> = Vec::new();
+    for id in also_serves.unwrap_or_default().iter().map(|i| i.trim()) {
+        if seen.contains(&id) {
+            problems.push(format!("{owner}'s also_serves names {} twice", py::repr(id)));
+        } else if Some(id) == serves.map(str::trim) {
+            problems.push(format!("{owner}'s also_serves names {}, the goal it serves already", py::repr(id)));
+        } else if !known(id) {
+            problems.push(format!("{owner}'s also_serves names {}, which isn't a goal (get_goals lists them)", py::repr(id)));
+        }
+        seen.push(id);
     }
     problems
 }
@@ -1668,6 +1786,8 @@ pub fn listed(goal: &Goal, goals: &[Goal], zone: &Tz) -> ListedGoal {
         for_ids: goal.for_ids.clone(),
         path: path(goal, goals),
         habit_id: goal.habit_id.clone(),
+        ongoing: goal.ongoing.filter(|o| *o),
+        also_serves: goal.also_serves.clone().filter(|a| !a.is_empty()),
         started_at: started_at(goal).cloned(),
         closed_at: closed_at(goal).cloned(),
         // As a change to it is checked: one with none -- a habit's goal

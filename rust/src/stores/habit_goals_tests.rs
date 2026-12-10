@@ -13,7 +13,7 @@ fn at(text: &str) -> NaiveDateTime {
 }
 
 fn weekly() -> Template {
-    Template { habit_id: "hab1".into(), name: "Call Mom".into(), goal: RecurringGoal { period: Some(Period::Week), ..RecurringGoal::default() } }
+    Template { habit_id: "hab1".into(), name: "Call Mom".into(), goal: RecurringGoal { period: Some(Period::Week), ..RecurringGoal::default() }, ..Template::default() }
 }
 
 /// A goal of weekly()'s, closed `status` at `closed` (local).
@@ -178,6 +178,7 @@ fn dinner() -> Template {
             ]),
             ..RecurringGoal::default()
         },
+        ..Template::default()
     }
 }
 
@@ -267,4 +268,23 @@ fn only_a_template_with_a_period_makes_goals() {
     assert_eq!(problems(&RecurringGoal::default()), vec!["needs a period: day, week, month, quarter or year"]);
     assert!(problems(&weekly().goal).is_empty());
     assert_eq!(problems(&RecurringGoal { rate_periods: Some(0), ..weekly().goal }), vec!["rate_periods must be at least 1"]);
+}
+
+#[test]
+fn a_habits_goal_sits_under_the_goal_it_serves_while_that_is_open() {
+    let why = Goal { id: Some("why".into()), title: Some("Serve".into()), ongoing: Some(true), status: Some(GoalStatus::Active), ..Goal::default() };
+    let also = Goal { id: Some("also".into()), title: Some("Light".into()), ongoing: Some(true), status: Some(GoalStatus::Active), ..Goal::default() };
+    let template = Template { serves: Some("why".into()), also_serves: Some(vec!["also".into(), "gone".into()]), ..dinner() };
+    let mut goals = vec![why.clone(), also];
+    renew(&mut goals, &[template.clone()], &ZONE, at("2026-11-02T09:00"));
+    assert_eq!(goals[2].parent_id.as_deref(), Some("why"));
+    assert_eq!(goals[2].also_serves, Some(vec!["also".to_string()]));
+    // Its sub-goals stay under it.
+    assert_eq!(goals[3].parent_id.as_deref(), Some("hab2_2026-10-01"));
+    // Under a parent, it's still the habit's goal: no second one is made.
+    assert!(renew(&mut goals, &[template.clone()], &ZONE, at("2026-11-03T09:00")).is_empty());
+    // The goal it serves retired, the next is made at the top level.
+    let mut goals = vec![Goal { status: Some(GoalStatus::Obsolete), ..why }];
+    renew(&mut goals, &[template], &ZONE, at("2026-11-02T09:00"));
+    assert_eq!(goals[1].parent_id, None);
 }

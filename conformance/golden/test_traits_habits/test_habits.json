@@ -70,6 +70,7 @@
    "arguments": {},
    "content": [
     {
+     "also_serves": null,
      "definition": "Remember what matters to them, and prepare for it.",
      "facts": [
       {
@@ -119,11 +120,13 @@
      ],
      "problems": null,
      "scoring": null,
+     "serves": null,
      "status": "active",
      "techniques": null,
      "version": 0
     },
     {
+     "also_serves": null,
      "definition": "Do what I said I would, and keep contact going -- reliable to myself too.",
      "facts": null,
      "icon": null,
@@ -151,11 +154,13 @@
      ],
      "problems": null,
      "scoring": null,
+     "serves": null,
      "status": "active",
      "techniques": null,
      "version": 0
     },
     {
+     "also_serves": null,
      "definition": "Make something together with them (making something alone is taking care of myself).",
      "facts": null,
      "icon": null,
@@ -184,11 +189,13 @@
      ],
      "problems": null,
      "scoring": null,
+     "serves": null,
      "status": "active",
      "techniques": null,
      "version": 0
     },
     {
+     "also_serves": null,
      "definition": "Share new experiences with them: new activities, new places.",
      "facts": null,
      "icon": null,
@@ -221,11 +228,13 @@
      ],
      "problems": null,
      "scoring": null,
+     "serves": null,
      "status": "active",
      "techniques": null,
      "version": 0
     },
     {
+     "also_serves": null,
      "definition": "Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.",
      "facts": null,
      "icon": null,
@@ -266,13 +275,14 @@
      ],
      "problems": null,
      "scoring": null,
+     "serves": null,
      "status": "active",
      "techniques": null,
      "version": 0
     }
    ],
    "is_error": false,
-   "text": "{\n  \"id\": \"thoughtful\",\n  \"name\": \"Thoughtful\",\n  \"status\": \"active\",\n  \"definition\": \"Remember what matters to them, and prepare for it.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"Did this event show that I remembered what matters to them?\",\n      \"ratings\": {\n        \"0\": \"Nothing in it touched on what matters to them\",\n        \"1\": \"A small sign that I remembered\",\n        \"2\": \"It clearly reflected what matters to them\",\n        \"3\": \"It was shaped around what matters to them\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\",\n        \"fact:what_matters\"\n      ]\n    },\n    {\n      \"id\": \"judgment#2\",\n      \"kind\": \"judgment\",\n      \"engagement_type\": \"for\",\n      \"rubric\": \"Was this preparation for them, built on what matters to them?\",\n      \"ratings\": {\n        \"0\": \"It wasn't really for them\",\n        \"1\": \"It was for them, but generic\",\n        \"2\": \"It was for them, and fit what matters to them\",\n        \"3\": \"It was carefully made around what matters to them\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\",\n        \"fact:what_matters\"\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": [\n    {\n      \"id\": \"what_matters\",\n      \"name\": \"What matters\",\n      \"summary_prompt\": \"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\n      \"log_prompt\": \"What changed in what matters to them, and what in the event showed it.\"\n    }\n  ],\n  \"icon\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"reliable\",\n  \"name\": \"Reliable\",\n  \"status\": \"active\",\n  \"definition\": \"Do what I said I would, and keep contact going -- reliable to myself too.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"continuity\",\n      \"kind\": \"continuity\",\n      \"last_within_days\": 14,\n      \"next_within_days\": 14\n    },\n    {\n      \"id\": \"follow_through\",\n      \"kind\": \"follow_through\"\n    },\n    {\n      \"id\": \"count\",\n      \"kind\": \"count\",\n      \"target\": 1,\n      \"interval_days\": 14,\n      \"zero_at_days\": 30,\n      \"noun\": \"meetings\"\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"creative\",\n  \"name\": \"Creative\",\n  \"status\": \"active\",\n  \"definition\": \"Make something together with them (making something alone is taking care of myself).\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"Did we make something together?\",\n      \"ratings\": {\n        \"0\": \"Nothing was made\",\n        \"1\": \"We shared ideas, but made nothing\",\n        \"2\": \"We made something small together\",\n        \"3\": \"We made something substantial together\"\n      },\n      \"facts\": [\n        \"action\",\n        {\n          \"fact\": \"action_history\",\n          \"lookback_days\": 30\n        },\n        \"general_notes\"\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"adventurous\",\n  \"name\": \"Adventurous\",\n  \"status\": \"active\",\n  \"definition\": \"Share new experiences with them: new activities, new places.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"Was this activity or place new?\",\n      \"ratings\": {\n        \"0\": \"The activity and place were routine\",\n        \"1\": \"There was a twist on the activity or place\",\n        \"2\": \"The activity or the place were new\",\n        \"3\": \"Both the activity and place were new, or the event was otherwise adventurous\"\n      },\n      \"facts\": [\n        \"action\",\n        {\n          \"fact\": \"action_history\",\n          \"lookback_days\": 90\n        },\n        \"location\",\n        {\n          \"fact\": \"location_history\",\n          \"lookback_days\": 90\n        }\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"generous\",\n  \"name\": \"Generous\",\n  \"status\": \"active\",\n  \"definition\": \"Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"How much effort and attention did I give them?\",\n      \"ratings\": {\n        \"0\": \"Little effort, or my attention was elsewhere\",\n        \"1\": \"Some effort or attention\",\n        \"2\": \"Real effort, or my full attention\",\n        \"3\": \"I went out of my way for them and was fully present\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\"\n      ]\n    },\n    {\n      \"id\": \"judgment#2\",\n      \"kind\": \"judgment\",\n      \"engagement_type\": \"for\",\n      \"rubric\": \"How much effort did I put into doing this for them?\",\n      \"ratings\": {\n        \"0\": \"Little effort, or my attention was elsewhere\",\n        \"1\": \"Some effort or attention\",\n        \"2\": \"Real effort, or my full attention\",\n        \"3\": \"I went out of my way for them and was fully present\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\"\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"problems\": null,\n  \"version\": 0\n}",
+   "text": "{\n  \"id\": \"thoughtful\",\n  \"name\": \"Thoughtful\",\n  \"status\": \"active\",\n  \"definition\": \"Remember what matters to them, and prepare for it.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"Did this event show that I remembered what matters to them?\",\n      \"ratings\": {\n        \"0\": \"Nothing in it touched on what matters to them\",\n        \"1\": \"A small sign that I remembered\",\n        \"2\": \"It clearly reflected what matters to them\",\n        \"3\": \"It was shaped around what matters to them\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\",\n        \"fact:what_matters\"\n      ]\n    },\n    {\n      \"id\": \"judgment#2\",\n      \"kind\": \"judgment\",\n      \"engagement_type\": \"for\",\n      \"rubric\": \"Was this preparation for them, built on what matters to them?\",\n      \"ratings\": {\n        \"0\": \"It wasn't really for them\",\n        \"1\": \"It was for them, but generic\",\n        \"2\": \"It was for them, and fit what matters to them\",\n        \"3\": \"It was carefully made around what matters to them\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\",\n        \"fact:what_matters\"\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": [\n    {\n      \"id\": \"what_matters\",\n      \"name\": \"What matters\",\n      \"summary_prompt\": \"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\n      \"log_prompt\": \"What changed in what matters to them, and what in the event showed it.\"\n    }\n  ],\n  \"icon\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"reliable\",\n  \"name\": \"Reliable\",\n  \"status\": \"active\",\n  \"definition\": \"Do what I said I would, and keep contact going -- reliable to myself too.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"continuity\",\n      \"kind\": \"continuity\",\n      \"last_within_days\": 14,\n      \"next_within_days\": 14\n    },\n    {\n      \"id\": \"follow_through\",\n      \"kind\": \"follow_through\"\n    },\n    {\n      \"id\": \"count\",\n      \"kind\": \"count\",\n      \"target\": 1,\n      \"interval_days\": 14,\n      \"zero_at_days\": 30,\n      \"noun\": \"meetings\"\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"creative\",\n  \"name\": \"Creative\",\n  \"status\": \"active\",\n  \"definition\": \"Make something together with them (making something alone is taking care of myself).\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"Did we make something together?\",\n      \"ratings\": {\n        \"0\": \"Nothing was made\",\n        \"1\": \"We shared ideas, but made nothing\",\n        \"2\": \"We made something small together\",\n        \"3\": \"We made something substantial together\"\n      },\n      \"facts\": [\n        \"action\",\n        {\n          \"fact\": \"action_history\",\n          \"lookback_days\": 30\n        },\n        \"general_notes\"\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"adventurous\",\n  \"name\": \"Adventurous\",\n  \"status\": \"active\",\n  \"definition\": \"Share new experiences with them: new activities, new places.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"Was this activity or place new?\",\n      \"ratings\": {\n        \"0\": \"The activity and place were routine\",\n        \"1\": \"There was a twist on the activity or place\",\n        \"2\": \"The activity or the place were new\",\n        \"3\": \"Both the activity and place were new, or the event was otherwise adventurous\"\n      },\n      \"facts\": [\n        \"action\",\n        {\n          \"fact\": \"action_history\",\n          \"lookback_days\": 90\n        },\n        \"location\",\n        {\n          \"fact\": \"location_history\",\n          \"lookback_days\": 90\n        }\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"problems\": null,\n  \"version\": 0\n}\n{\n  \"id\": \"generous\",\n  \"name\": \"Generous\",\n  \"status\": \"active\",\n  \"definition\": \"Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.\",\n  \"techniques\": null,\n  \"parts\": [\n    {\n      \"id\": \"judgment\",\n      \"kind\": \"judgment\",\n      \"rubric\": \"How much effort and attention did I give them?\",\n      \"ratings\": {\n        \"0\": \"Little effort, or my attention was elsewhere\",\n        \"1\": \"Some effort or attention\",\n        \"2\": \"Real effort, or my full attention\",\n        \"3\": \"I went out of my way for them and was fully present\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\"\n      ]\n    },\n    {\n      \"id\": \"judgment#2\",\n      \"kind\": \"judgment\",\n      \"engagement_type\": \"for\",\n      \"rubric\": \"How much effort did I put into doing this for them?\",\n      \"ratings\": {\n        \"0\": \"Little effort, or my attention was elsewhere\",\n        \"1\": \"Some effort or attention\",\n        \"2\": \"Real effort, or my full attention\",\n        \"3\": \"I went out of my way for them and was fully present\"\n      },\n      \"facts\": [\n        \"action\",\n        \"general_notes\"\n      ]\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"problems\": null,\n  \"version\": 0\n}",
    "tool": "get_traits"
   },
   {
@@ -288,6 +298,7 @@
     "habit": {
      "action_id": "3dnjav",
      "action_path": "Music › play guitar",
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": null,
@@ -298,13 +309,14 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"a0g0jc\",\n    \"name\": \"Daily practice\",\n    \"action_id\": \"3dnjav\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": \"20 minutes a day\",\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": null,\n    \"action_path\": \"Music › play guitar\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"a0g0jc\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"a0g0jc\",\n    \"name\": \"Daily practice\",\n    \"action_id\": \"3dnjav\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": \"20 minutes a day\",\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": null,\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": \"Music › play guitar\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"a0g0jc\"\n}",
    "tool": "create_habit"
   },
   {
@@ -348,6 +360,7 @@
     "habit": {
      "action_id": "co2yzn",
      "action_path": "Music",
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": null,
@@ -358,6 +371,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": {
       "select": [
@@ -368,7 +382,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"lejxa2\",\n    \"name\": \"Music overall\",\n    \"action_id\": \"co2yzn\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": {\n      \"select\": [\n        \"thoughtful\"\n      ]\n    },\n    \"foundations\": null,\n    \"action_path\": \"Music\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"lejxa2\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"lejxa2\",\n    \"name\": \"Music overall\",\n    \"action_id\": \"co2yzn\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": {\n      \"select\": [\n        \"thoughtful\"\n      ]\n    },\n    \"foundations\": null,\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": \"Music\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"lejxa2\"\n}",
    "tool": "create_habit"
   },
   {
@@ -394,6 +408,7 @@
     {
      "action_id": "3dnjav",
      "action_path": "Music › play guitar",
+     "also_serves": null,
      "cancelled_events": [],
      "circle_id": null,
      "default_name": null,
@@ -404,6 +419,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
@@ -411,6 +427,7 @@
     {
      "action_id": "co2yzn",
      "action_path": "Music",
+     "also_serves": null,
      "cancelled_events": [],
      "circle_id": null,
      "default_name": null,
@@ -421,6 +438,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": {
       "select": [
@@ -431,7 +449,7 @@
     }
    ],
    "is_error": false,
-   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Daily practice\",\n  \"action_id\": \"3dnjav\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": \"20 minutes a day\",\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"action_path\": \"Music › play guitar\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}\n{\n  \"id\": \"lejxa2\",\n  \"name\": \"Music overall\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"select\": [\n      \"thoughtful\"\n    ]\n  },\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Daily practice\",\n  \"action_id\": \"3dnjav\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": \"20 minutes a day\",\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music › play guitar\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}\n{\n  \"id\": \"lejxa2\",\n  \"name\": \"Music overall\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"select\": [\n      \"thoughtful\"\n    ]\n  },\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
    "tool": "get_habits"
   },
   {
@@ -441,6 +459,7 @@
    "content": {
     "action_id": "3dnjav",
     "action_path": "Music › play guitar",
+    "also_serves": null,
     "cancelled_events": [],
     "circle_id": null,
     "default_name": null,
@@ -451,12 +470,13 @@
     "note_format": null,
     "person_id": null,
     "recurring_goal": null,
+    "serves": null,
     "status": "active",
     "traits": null,
     "version": 1
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Daily practice\",\n  \"action_id\": \"3dnjav\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": \"20 minutes a day\",\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"action_path\": \"Music › play guitar\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Daily practice\",\n  \"action_id\": \"3dnjav\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": \"20 minutes a day\",\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music › play guitar\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
    "tool": "get_habit"
   },
   {
@@ -483,6 +503,7 @@
    "content": {
     "action_id": "co2yzn",
     "action_path": "Music",
+    "also_serves": null,
     "cancelled_events": null,
     "circle_id": null,
     "default_name": null,
@@ -493,12 +514,13 @@
     "note_format": null,
     "person_id": null,
     "recurring_goal": null,
+    "serves": null,
     "status": "active",
     "traits": null,
     "version": 2
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 2\n}",
+   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 2\n}",
    "tool": "update_habit"
   },
   {
@@ -524,6 +546,7 @@
    "content": {
     "action_id": "co2yzn",
     "action_path": "Music",
+    "also_serves": null,
     "cancelled_events": null,
     "circle_id": null,
     "default_name": null,
@@ -534,6 +557,7 @@
     "note_format": null,
     "person_id": null,
     "recurring_goal": null,
+    "serves": null,
     "status": "active",
     "traits": {
      "parts": {
@@ -552,7 +576,7 @@
     "version": 3
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"parts\": {\n      \"thoughtful\": [\n        {\n          \"id\": \"htmn3w\",\n          \"kind\": \"count\",\n          \"target\": 1,\n          \"interval_days\": 21,\n          \"zero_at_days\": 42,\n          \"noun\": \"visits\"\n        }\n      ]\n    }\n  },\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 3\n}",
+   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"parts\": {\n      \"thoughtful\": [\n        {\n          \"id\": \"htmn3w\",\n          \"kind\": \"count\",\n          \"target\": 1,\n          \"interval_days\": 21,\n          \"zero_at_days\": 42,\n          \"noun\": \"visits\"\n        }\n      ]\n    }\n  },\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 3\n}",
    "tool": "update_habit"
   },
   {
@@ -566,6 +590,7 @@
    "content": {
     "action_id": "co2yzn",
     "action_path": "Music",
+    "also_serves": null,
     "cancelled_events": null,
     "circle_id": null,
     "default_name": null,
@@ -576,6 +601,7 @@
     "note_format": null,
     "person_id": null,
     "recurring_goal": null,
+    "serves": null,
     "status": "archived",
     "traits": {
      "parts": {
@@ -594,7 +620,7 @@
     "version": 4
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"archived\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"parts\": {\n      \"thoughtful\": [\n        {\n          \"id\": \"htmn3w\",\n          \"kind\": \"count\",\n          \"target\": 1,\n          \"interval_days\": 21,\n          \"zero_at_days\": 42,\n          \"noun\": \"visits\"\n        }\n      ]\n    }\n  },\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 4\n}",
+   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"archived\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"parts\": {\n      \"thoughtful\": [\n        {\n          \"id\": \"htmn3w\",\n          \"kind\": \"count\",\n          \"target\": 1,\n          \"interval_days\": 21,\n          \"zero_at_days\": 42,\n          \"noun\": \"visits\"\n        }\n      ]\n    }\n  },\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 4\n}",
    "tool": "update_habit"
   },
   {
@@ -603,6 +629,7 @@
     {
      "action_id": "co2yzn",
      "action_path": "Music",
+     "also_serves": null,
      "cancelled_events": [],
      "circle_id": null,
      "default_name": null,
@@ -613,6 +640,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": {
       "select": [
@@ -623,7 +651,7 @@
     }
    ],
    "is_error": false,
-   "text": "{\n  \"id\": \"lejxa2\",\n  \"name\": \"Music overall\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"select\": [\n      \"thoughtful\"\n    ]\n  },\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"lejxa2\",\n  \"name\": \"Music overall\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"select\": [\n      \"thoughtful\"\n    ]\n  },\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
    "tool": "get_habits"
   },
   {
@@ -638,6 +666,7 @@
     {
      "action_id": "co2yzn",
      "action_path": "Music",
+     "also_serves": null,
      "cancelled_events": [],
      "circle_id": null,
      "default_name": null,
@@ -648,6 +677,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "archived",
      "traits": {
       "parts": {
@@ -668,6 +698,7 @@
     {
      "action_id": "co2yzn",
      "action_path": "Music",
+     "also_serves": null,
      "cancelled_events": [],
      "circle_id": null,
      "default_name": null,
@@ -678,6 +709,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": {
       "select": [
@@ -688,7 +720,7 @@
     }
    ],
    "is_error": false,
-   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"archived\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"parts\": {\n      \"thoughtful\": [\n        {\n          \"id\": \"htmn3w\",\n          \"kind\": \"count\",\n          \"target\": 1,\n          \"interval_days\": 21,\n          \"zero_at_days\": 42,\n          \"noun\": \"visits\"\n        }\n      ]\n    }\n  },\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 4\n}\n{\n  \"id\": \"lejxa2\",\n  \"name\": \"Music overall\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"select\": [\n      \"thoughtful\"\n    ]\n  },\n  \"foundations\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"a0g0jc\",\n  \"name\": \"Guitar practice\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"archived\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"parts\": {\n      \"thoughtful\": [\n        {\n          \"id\": \"htmn3w\",\n          \"kind\": \"count\",\n          \"target\": 1,\n          \"interval_days\": 21,\n          \"zero_at_days\": 42,\n          \"noun\": \"visits\"\n        }\n      ]\n    }\n  },\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 4\n}\n{\n  \"id\": \"lejxa2\",\n  \"name\": \"Music overall\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": {\n    \"select\": [\n      \"thoughtful\"\n    ]\n  },\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"Music\",\n  \"default_name\": null,\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
    "tool": "get_habits"
   },
   {
@@ -1639,6 +1671,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -1676,6 +1710,8 @@
         "[{\"id\":\"what_matters\",\"name\":\"What matters\",\"summary_prompt\":\"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\"log_prompt\":\"What changed in what matters to them, and what in the event showed it.\"}]",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1684,6 +1720,8 @@
         "active",
         "Do what I said I would, and keep contact going -- reliable to myself too.",
         "[{\"kind\":\"continuity\",\"last_within_days\":14,\"next_within_days\":14},{\"kind\":\"follow_through\"},{\"kind\":\"count\",\"target\":1,\"interval_days\":14,\"zero_at_days\":30,\"noun\":\"meetings\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -1700,6 +1738,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1712,6 +1752,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1720,6 +1762,8 @@
         "active",
         "Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.",
         "[{\"kind\":\"judgment\",\"rubric\":\"How much effort and attention did I give them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]},{\"kind\":\"judgment\",\"engagement_type\":\"for\",\"rubric\":\"How much effort did I put into doing this for them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -1830,6 +1874,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -1891,6 +1937,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ]
       ]
@@ -1929,6 +1977,8 @@
         "",
         "",
         "{\"select\":[\"thoughtful\"]}",
+        "",
+        "",
         "",
         "1"
        ]
@@ -2074,6 +2124,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "2"
        ]
       ]
@@ -2113,6 +2165,8 @@
         "",
         "{\"parts\":{\"thoughtful\":[{\"id\":\"htmn3w\",\"kind\":\"count\",\"target\":1,\"interval_days\":21,\"zero_at_days\":42,\"noun\":\"visits\"}]}}",
         "",
+        "",
+        "",
         "3"
        ]
       ]
@@ -2151,6 +2205,8 @@
         "",
         "",
         "{\"parts\":{\"thoughtful\":[{\"id\":\"htmn3w\",\"kind\":\"count\",\"target\":1,\"interval_days\":21,\"zero_at_days\":42,\"noun\":\"visits\"}]}}",
+        "",
+        "",
         "",
         "4"
        ]
@@ -2469,6 +2525,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ],
        [
@@ -2483,6 +2541,8 @@
         "",
         "{\"parts\":{\"thoughtful\":[{\"id\":\"htmn3w\",\"kind\":\"count\",\"target\":1,\"interval_days\":21,\"zero_at_days\":42,\"noun\":\"visits\"}]}}",
         "",
+        "",
+        "",
         "4"
        ],
        [
@@ -2496,6 +2556,8 @@
         "",
         "",
         "{\"select\":[\"thoughtful\"]}",
+        "",
+        "",
         "",
         "1"
        ]
@@ -2627,6 +2689,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ],
        [

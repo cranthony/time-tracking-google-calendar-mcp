@@ -13,6 +13,7 @@
     "created_id": "co2yzn",
     "goal": {
      "activate_when": null,
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": null,
@@ -37,6 +38,7 @@
       }
      ],
      "id": "co2yzn",
+     "ongoing": null,
      "parent_id": null,
      "path": [],
      "priority": null,
@@ -50,7 +52,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"goal\": {\n    \"id\": \"co2yzn\",\n    \"title\": \"Draft the plan\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2099-11-01\"\n    },\n    \"due\": \"2099-11-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2099-11-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"co2yzn\"\n}",
+   "text": "{\n  \"goal\": {\n    \"id\": \"co2yzn\",\n    \"title\": \"Draft the plan\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"at\": \"2099-11-01\"\n    },\n    \"due\": \"2099-11-01\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2099-11-01\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"ongoing\": null,\n    \"also_serves\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"co2yzn\"\n}",
    "tool": "create_goal"
   },
   {
@@ -100,6 +102,7 @@
        }
       ]
      },
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": null,
@@ -126,6 +129,7 @@
       }
      ],
      "id": "3dnjav",
+     "ongoing": null,
      "parent_id": null,
      "path": [],
      "priority": null,
@@ -139,7 +143,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"goal\": {\n    \"id\": \"3dnjav\",\n    \"title\": \"Send the plan\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"after_start\": {\n        \"days\": 2\n      }\n    },\n    \"due\": null,\n    \"activate_when\": {\n      \"after\": [\n        {\n          \"goal_closed\": \"co2yzn\"\n        }\n      ],\n      \"delay\": \"next_day\",\n      \"hold_while\": [\n        {\n          \"active_at_least\": 5,\n          \"priority\": {\n            \"at_or_above\": \"own\"\n          }\n        }\n      ]\n    },\n    \"expected_start\": \"2099-11-02\",\n    \"status\": \"inactive\",\n    \"history\": [\n      {\n        \"status\": \"inactive\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": null\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"started_at\": null,\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"3dnjav\"\n}",
+   "text": "{\n  \"goal\": {\n    \"id\": \"3dnjav\",\n    \"title\": \"Send the plan\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"after_start\": {\n        \"days\": 2\n      }\n    },\n    \"due\": null,\n    \"activate_when\": {\n      \"after\": [\n        {\n          \"goal_closed\": \"co2yzn\"\n        }\n      ],\n      \"delay\": \"next_day\",\n      \"hold_while\": [\n        {\n          \"active_at_least\": 5,\n          \"priority\": {\n            \"at_or_above\": \"own\"\n          }\n        }\n      ]\n    },\n    \"expected_start\": \"2099-11-02\",\n    \"status\": \"inactive\",\n    \"history\": [\n      {\n        \"status\": \"inactive\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": null\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"ongoing\": null,\n    \"also_serves\": null,\n    \"started_at\": null,\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"3dnjav\"\n}",
    "tool": "create_goal"
   },
   {
@@ -177,6 +181,7 @@
     "created_id": "a0g0jc",
     "goal": {
      "activate_when": null,
+     "also_serves": null,
      "attribution_hints": null,
      "background_color": null,
      "closed_at": null,
@@ -204,6 +209,7 @@
       }
      ],
      "id": "a0g0jc",
+     "ongoing": null,
      "parent_id": null,
      "path": [],
      "priority": null,
@@ -217,7 +223,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"goal\": {\n    \"id\": \"a0g0jc\",\n    \"title\": \"Follow up\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"after_goal\": {\n        \"id\": \"co2yzn\",\n        \"days\": 3\n      }\n    },\n    \"due\": \"2099-11-04\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2099-11-04\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"a0g0jc\"\n}",
+   "text": "{\n  \"goal\": {\n    \"id\": \"a0g0jc\",\n    \"title\": \"Follow up\",\n    \"parent_id\": null,\n    \"required\": null,\n    \"priority\": null,\n    \"background_color\": null,\n    \"effective_color\": null,\n    \"sort_order\": null,\n    \"expected_minutes\": null,\n    \"deadline\": {\n      \"after_goal\": {\n        \"id\": \"co2yzn\",\n        \"days\": 3\n      }\n    },\n    \"due\": \"2099-11-04\",\n    \"activate_when\": null,\n    \"expected_start\": null,\n    \"status\": \"active\",\n    \"history\": [\n      {\n        \"status\": \"active\",\n        \"at\": \"2026-10-07T15:30:00-04:00\",\n        \"deadline\": \"2099-11-04\"\n      }\n    ],\n    \"description\": null,\n    \"description_format\": null,\n    \"definition_of_done\": null,\n    \"definition_of_done_format\": null,\n    \"attribution_hints\": null,\n    \"with_ids\": null,\n    \"for_ids\": null,\n    \"path\": [],\n    \"habit_id\": null,\n    \"ongoing\": null,\n    \"also_serves\": null,\n    \"started_at\": \"2026-10-07T15:30:00-04:00\",\n    \"closed_at\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"a0g0jc\"\n}",
    "tool": "create_goal"
   }
  ],
@@ -339,6 +345,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -449,6 +457,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ]
       ]
@@ -521,6 +531,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ]
       ]
@@ -571,6 +583,8 @@
         "{\"after_start\":{\"days\":2}}",
         "{\"after\":[{\"goal_closed\":\"co2yzn\"}],\"delay\":\"next_day\",\"hold_while\":[{\"active_at_least\":5,\"priority\":{\"at_or_above\":\"own\"}}]}",
         "",
+        "",
+        "",
         "1"
        ]
       ]
@@ -619,6 +633,8 @@
         "",
         "",
         "{\"after_goal\":{\"id\":\"co2yzn\",\"days\":3}}",
+        "",
+        "",
         "",
         "",
         "1"
@@ -701,6 +717,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -746,6 +764,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ],
        [
@@ -761,6 +781,8 @@
         "",
         "active",
         "[{\"status\":\"active\",\"at\":\"2026-10-07T15:30:00-04:00\",\"deadline\":\"2099-11-01\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -796,6 +818,8 @@
         "{\"after_start\":{\"days\":2}}",
         "{\"after\":[{\"goal_closed\":\"co2yzn\"}],\"delay\":\"next_day\",\"hold_while\":[{\"active_at_least\":5,\"priority\":{\"at_or_above\":\"own\"}}]}",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -819,6 +843,8 @@
         "",
         "",
         "{\"after_goal\":{\"id\":\"co2yzn\",\"days\":3}}",
+        "",
+        "",
         "",
         "",
         "1"

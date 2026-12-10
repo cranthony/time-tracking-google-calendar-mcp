@@ -147,6 +147,10 @@ pub enum TraitField {
     Scoring,
     #[serde(rename = "facts")]
     Facts,
+    #[serde(rename = "serves")]
+    Serves,
+    #[serde(rename = "also_serves")]
+    AlsoServes,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Schema)]
@@ -191,6 +195,10 @@ pub enum HabitField {
     Traits,
     #[serde(rename = "foundations")]
     Foundations,
+    #[serde(rename = "serves")]
+    Serves,
+    #[serde(rename = "also_serves")]
+    AlsoServes,
 }
 
 // -- the tools ------------------------------------------------------------------
@@ -285,7 +293,9 @@ pub enum HabitField {
 /// log_prompt says). A person's summaries are in get_people's facts, and
 /// the logs in get_fact_logs. A person's traits can select which traits
 /// apply to them, give them their own parts for any, and say how they
-/// combine (see create_person). problems lists anything wrong with a
+/// combine (see create_person). serves is the goal a trait serves -- why
+/// the user wants to be so, often an ongoing goal (see get_goals) -- and
+/// also_serves the others it serves too (goal ids). problems lists anything wrong with a
 /// trait edited by hand; a bad part isn't rated. Read-only.
 #[tool]
 pub fn get_traits(app: &App, statuses: Option<Vec<TraitStatus>>) -> Result<Vec<ListedTrait>, ToolError> {
@@ -629,7 +639,11 @@ pub fn delete_circle(app: &App, circle_id: String, if_version: Option<i64>) -> R
 /// person's (see get_people). Its events' judgments are kept under
 /// "habit:<id>", as a person's are under their id. Each also has
 /// foundations: the habits (each as "habit:<id>") it's built on, on the
-/// user's habit graph. Read-only.
+/// user's habit graph -- what it needs first, not why it's done. Why is
+/// serves: the goal it serves, often an ongoing one (see get_goals), and
+/// also_serves the others it serves too (goal ids); a recurring goal's
+/// habit makes its goals under the goal it serves, while that's open.
+/// Read-only.
 #[tool]
 pub fn get_habits(app: &App, statuses: Option<Vec<Status>>) -> Result<Vec<ListedHabit>, ToolError> {
     prefetch_habits(app, true)?;

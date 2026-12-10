@@ -26,7 +26,7 @@ use std::sync::Arc;
 pub const HABIT_STATUSES: [&str; 3] = ["active", "archived", "deleted"];
 pub const DEFAULT_STATUSES: [&str; 1] = ["active"];
 pub const MAX_NAME_LENGTH: usize = 100;
-pub const CLEARABLE_FIELDS: [&str; 5] = ["name", "note", "note_format", "traits", "foundations"];
+pub const CLEARABLE_FIELDS: [&str; 7] = ["name", "note", "note_format", "traits", "foundations", "serves", "also_serves"];
 pub const SUBJECT_PREFIX: &str = "habit:";
 
 // -- the types -------------------------------------------------------------------
@@ -46,6 +46,8 @@ pub struct ListedHabit {
     pub note_format: Option<TextFormat>,
     pub traits: Option<Map<String, Value>>,
     pub foundations: Option<Vec<String>>,
+    pub serves: Option<String>,
+    pub also_serves: Option<Vec<String>>,
     pub action_path: Option<String>,
     /// For a person's or circle's habit, the name it has without its own
     /// (see create_habit): its name, unless it has its own.
@@ -77,6 +79,12 @@ pub struct Habit {
     pub note_format: Option<TextFormat>,
     pub traits: Option<Map<String, Value>>,
     pub foundations: Option<Vec<String>>,
+    /// The goal it serves: why it's done (a goal's id, often an ongoing
+    /// one). A recurring goal's habit makes its goals under it, while
+    /// it's open.
+    pub serves: Option<String>,
+    /// The other goals it also serves, besides serves (ids).
+    pub also_serves: Option<Vec<String>>,
     /// Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.
     pub version: Option<i64>,
 }
@@ -202,17 +210,24 @@ pub struct Habits {
     scopes: Option<ScopesFn>,
     trait_ids: Option<TraitIds>,
     targets: Option<TargetsFn>,
+    goal_ids: Option<crate::stores::goals::GoalIds>,
 }
 
 impl Habits {
     pub fn ensure(sheets: &SheetsClient, spreadsheet_id: &str, scopes: Option<ScopesFn>, trait_ids: Option<TraitIds>) -> anyhow::Result<Habits> {
-        Ok(Habits { sheet: RowSheet::ensure(sheets, spreadsheet_id, HABITS.0, HABITS.1, HABIT_ROW, &["id", "name"])?, scopes, trait_ids, targets: None })
+        Ok(Habits { sheet: RowSheet::ensure(sheets, spreadsheet_id, HABITS.0, HABITS.1, HABIT_ROW, &["id", "name"])?, scopes, trait_ids, targets: None, goal_ids: None })
     }
 
     /// It, checking a person's or circle's habit against `targets`, and
     /// naming one without a name of its own by them.
     pub fn with_targets(mut self, targets: TargetsFn) -> Habits {
         self.targets = Some(targets);
+        self
+    }
+
+    /// It, checking the goals a habit serves against `goal_ids`.
+    pub fn with_goal_ids(mut self, goal_ids: crate::stores::goals::GoalIds) -> Habits {
+        self.goal_ids = Some(goal_ids);
         self
     }
 
@@ -246,7 +261,13 @@ impl Habits {
             .filter(|h| h.status == Some(Status::Active))
             .filter_map(|h| {
                 let habit_id = set(h.id.as_deref())?.to_string();
-                Some(Template { name: h.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| habit_id.clone()), habit_id, goal: h.recurring_goal? })
+                Some(Template {
+                    name: h.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| habit_id.clone()),
+                    habit_id,
+                    goal: h.recurring_goal?,
+                    serves: h.serves.clone(),
+                    also_serves: h.also_serves.clone(),
+                })
             })
             .collect())
     }
@@ -397,6 +418,11 @@ impl Habits {
                     let lists = if kind == "person" { "get_people" } else { "get_circles" };
                     problems.push(format!("habit {changed}'s {kind}_id {} isn't a {kind} ({lists} lists them)", py::repr(id)));
                 }
+            }
+        }
+        if let (Some(habit), Some(goal_ids)) = (habits.iter().find(|h| h.id.as_deref() == Some(changed)), &self.goal_ids) {
+            if set(habit.serves.as_deref()).is_some() || habit.also_serves.as_ref().is_some_and(|a| !a.is_empty()) {
+                problems.extend(crate::stores::goals::serves_problems(&format!("habit {changed}"), habit.serves.as_deref(), habit.also_serves.as_deref(), &goal_ids()?));
             }
         }
         if let Some(habit) = habits.iter().find(|h| h.id.as_deref() == Some(changed)) {
@@ -571,6 +597,8 @@ pub fn listed(habit: &Habit, paths: &Scopes) -> ListedHabit {
         note_format: habit.note_format,
         traits: habit.traits.clone(),
         foundations: habit.foundations.clone(),
+        serves: set(habit.serves.as_deref()).map(str::to_string),
+        also_serves: habit.also_serves.clone().filter(|a| !a.is_empty()),
         action_path,
         default_name: None,
         cancelled_events: None,

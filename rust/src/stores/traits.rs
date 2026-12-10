@@ -42,7 +42,7 @@ pub const DEFAULT_LOOKBACK_DAYS: i64 = 30;
 pub const DEFAULT_TARGET: i64 = 1;
 pub const DEFAULT_WITHIN_DAYS: i64 = 14;
 pub const DEFAULT_WINDOW_DAYS: i64 = 30;
-pub const CLEARABLE_TRAIT_FIELDS: [&str; 5] = ["definition", "techniques", "icon", "scoring", "facts"];
+pub const CLEARABLE_TRAIT_FIELDS: [&str; 7] = ["definition", "techniques", "icon", "scoring", "facts", "serves", "also_serves"];
 /// The most characters one of a trait's techniques can have.
 pub const MAX_TECHNIQUE_CHARS: usize = 2000;
 const MAX_PART_ID_LENGTH: usize = 30;
@@ -107,6 +107,11 @@ pub struct Trait {
     /// How to develop it, in order: each a plain-text technique (see
     /// get_traits).
     pub techniques: Option<Vec<String>>,
+    /// The goal it serves: why the user wants to be so (a goal's id, often
+    /// an ongoing one).
+    pub serves: Option<String>,
+    /// The other goals it also serves, besides serves (ids).
+    pub also_serves: Option<Vec<String>>,
     /// Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.
     pub version: Option<i64>,
 }
@@ -155,6 +160,8 @@ pub struct ListedTrait {
     pub scoring: Option<Map<String, Value>>,
     pub facts: Option<Vec<Map<String, Value>>>,
     pub icon: Option<String>,
+    pub serves: Option<String>,
+    pub also_serves: Option<Vec<String>>,
     pub problems: Option<Vec<String>>,
     pub version: Option<i64>,
 }
@@ -182,6 +189,8 @@ pub fn seed_traits() -> Vec<Trait> {
         scoring: None,
         facts: None,
         icon: None,
+        serves: None,
+        also_serves: None,
         version: None,
     };
     let mut thoughtful = t(
@@ -1235,12 +1244,19 @@ fn slug(name: &str) -> String {
 #[derive(Clone)]
 pub struct Traits {
     sheet: RowSheet,
+    goal_ids: Option<crate::stores::goals::GoalIds>,
 }
 
 impl Traits {
     pub fn ensure(sheets: &SheetsClient, spreadsheet_id: &str) -> anyhow::Result<Traits> {
         let seed: Vec<Row> = seed_traits().iter().map(rows::RowItem::to_row).collect();
-        Ok(Traits { sheet: RowSheet::ensure_seeded(sheets, spreadsheet_id, TRAITS.0, TRAITS.1, TRAIT_ROW, &["id", "name", "status", "parts"], &seed)? })
+        Ok(Traits { sheet: RowSheet::ensure_seeded(sheets, spreadsheet_id, TRAITS.0, TRAITS.1, TRAIT_ROW, &["id", "name", "status", "parts"], &seed)?, goal_ids: None })
+    }
+
+    /// It, checking the goals a trait serves against `goal_ids`.
+    pub fn with_goal_ids(mut self, goal_ids: crate::stores::goals::GoalIds) -> Traits {
+        self.goal_ids = Some(goal_ids);
+        self
     }
 
     pub fn whole_tab(&self) -> TabRange {
@@ -1291,6 +1307,8 @@ impl Traits {
                     scoring: t.scoring,
                     facts: t.facts,
                     icon,
+                    serves: t.serves.filter(|s| !s.trim().is_empty()),
+                    also_serves: t.also_serves.filter(|a| !a.is_empty()),
                     problems: if problems.is_empty() { None } else { Some(problems) },
                     version: t.version,
                 }
@@ -1311,6 +1329,7 @@ impl Traits {
         }
         new.parts = new.parts.as_deref().map(with_new_part_ids);
         new.facts = new.facts.as_deref().map(with_new_fact_ids);
+        self.check_serves(&new)?;
         let problems = trait_problems(&new);
         if !problems.is_empty() {
             bail!("{}", said(&new, &problems));
@@ -1340,6 +1359,21 @@ impl Traits {
         Ok(new)
     }
 
+    /// Refuses `t` if a goal it serves isn't one (when there are goals to
+    /// check against).
+    fn check_serves(&self, t: &Trait) -> anyhow::Result<()> {
+        let Some(goal_ids) = &self.goal_ids else { return Ok(()) };
+        if t.serves.as_deref().is_none_or(|s| s.trim().is_empty()) && t.also_serves.as_ref().is_none_or(|a| a.is_empty()) {
+            return Ok(());
+        }
+        let owner = format!("trait {}", t.id.as_deref().or(t.name.as_deref()).unwrap_or("None"));
+        let problems = crate::stores::goals::serves_problems(&owner, t.serves.as_deref(), t.also_serves.as_deref(), &goal_ids()?);
+        if !problems.is_empty() {
+            bail!("{}", problems.join("; "));
+        }
+        Ok(())
+    }
+
     pub fn update_trait(&self, given: &Trait, clear_fields: &[String]) -> anyhow::Result<Trait> {
         let Some(id) = given.id.clone().filter(|i| !i.is_empty()) else {
             bail!("update_trait needs the trait's id");
@@ -1363,6 +1397,9 @@ impl Traits {
         }
         if let Some(facts) = &given.facts {
             updated.facts = Some(with_new_fact_ids(facts));
+        }
+        if given.serves.is_some() || given.also_serves.is_some() {
+            self.check_serves(&updated)?;
         }
         let problems = trait_problems(&updated);
         if !problems.is_empty() {
