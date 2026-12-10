@@ -82,6 +82,7 @@
     "habit": {
      "action_id": "3dnjav",
      "action_path": "sleep",
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": null,
@@ -92,13 +93,14 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"a0g0jc\",\n    \"name\": \"Sleep well\",\n    \"action_id\": \"3dnjav\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": null,\n    \"action_path\": \"sleep\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"a0g0jc\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"a0g0jc\",\n    \"name\": \"Sleep well\",\n    \"action_id\": \"3dnjav\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": null,\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": \"sleep\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"a0g0jc\"\n}",
    "tool": "create_habit"
   },
   {
@@ -132,6 +134,7 @@
     "habit": {
      "action_id": "co2yzn",
      "action_path": "eat a meal",
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": null,
@@ -142,6 +145,7 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": {
       "parts": {
@@ -167,7 +171,7 @@
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"rs21so\",\n    \"name\": \"Eat well\",\n    \"action_id\": \"co2yzn\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": {\n      \"parts\": {\n        \"reliable\": [\n          {\n            \"id\": \"onvtja\",\n            \"kind\": \"spacing\",\n            \"action\": \"co2yzn\",\n            \"max_gap_hours\": 6,\n            \"exceptions\": [\n              {\n                \"actions\": [\n                  \"3dnjav\"\n                ],\n                \"reset_hours\": 1\n              }\n            ]\n          }\n        ]\n      }\n    },\n    \"foundations\": null,\n    \"action_path\": \"eat a meal\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"rs21so\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"rs21so\",\n    \"name\": \"Eat well\",\n    \"action_id\": \"co2yzn\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": {\n      \"parts\": {\n        \"reliable\": [\n          {\n            \"id\": \"onvtja\",\n            \"kind\": \"spacing\",\n            \"action\": \"co2yzn\",\n            \"max_gap_hours\": 6,\n            \"exceptions\": [\n              {\n                \"actions\": [\n                  \"3dnjav\"\n                ],\n                \"reset_hours\": 1\n              }\n            ]\n          }\n        ]\n      }\n    },\n    \"foundations\": null,\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": \"eat a meal\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"rs21so\"\n}",
    "tool": "create_habit"
   },
   {
@@ -217,6 +221,7 @@
     "habit": {
      "action_id": "co2yzn",
      "action_path": "eat a meal",
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": null,
@@ -230,13 +235,14 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"htmn3w\",\n    \"name\": \"Exercise\",\n    \"action_id\": \"co2yzn\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": [\n      \"habit:a0g0jc\",\n      \"habit:rs21so\"\n    ],\n    \"action_path\": \"eat a meal\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"htmn3w\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"htmn3w\",\n    \"name\": \"Exercise\",\n    \"action_id\": \"co2yzn\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": [\n      \"habit:a0g0jc\",\n      \"habit:rs21so\"\n    ],\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": \"eat a meal\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"htmn3w\"\n}",
    "tool": "create_habit"
   },
   {
@@ -278,6 +284,7 @@
     "habit": {
      "action_id": null,
      "action_path": null,
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": "Family Example",
@@ -290,13 +297,14 @@
      "note_format": null,
      "person_id": "put4bk",
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"syc56c\",\n    \"name\": \"Family Example\",\n    \"action_id\": null,\n    \"person_id\": \"put4bk\",\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": [\n      \"habit:htmn3w\"\n    ],\n    \"action_path\": null,\n    \"default_name\": \"Family Example\",\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"syc56c\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"syc56c\",\n    \"name\": \"Family Example\",\n    \"action_id\": null,\n    \"person_id\": \"put4bk\",\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": [\n      \"habit:htmn3w\"\n    ],\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": null,\n    \"default_name\": \"Family Example\",\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"syc56c\"\n}",
    "tool": "create_habit"
   },
   {
@@ -336,6 +344,7 @@
    "content": {
     "action_id": null,
     "action_path": null,
+    "also_serves": null,
     "cancelled_events": [],
     "circle_id": null,
     "default_name": "Family Example",
@@ -348,12 +357,13 @@
     "note_format": null,
     "person_id": "put4bk",
     "recurring_goal": null,
+    "serves": null,
     "status": "active",
     "traits": null,
     "version": 1
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"syc56c\",\n  \"name\": \"Family Example\",\n  \"action_id\": null,\n  \"person_id\": \"put4bk\",\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": [\n    \"habit:htmn3w\"\n  ],\n  \"action_path\": null,\n  \"default_name\": \"Family Example\",\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"syc56c\",\n  \"name\": \"Family Example\",\n  \"action_id\": null,\n  \"person_id\": \"put4bk\",\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": [\n    \"habit:htmn3w\"\n  ],\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": null,\n  \"default_name\": \"Family Example\",\n  \"cancelled_events\": [],\n  \"version\": 1\n}",
    "tool": "get_habit"
   },
   {
@@ -367,6 +377,7 @@
    "content": {
     "action_id": "co2yzn",
     "action_path": "eat a meal",
+    "also_serves": null,
     "cancelled_events": null,
     "circle_id": null,
     "default_name": null,
@@ -380,12 +391,13 @@
     "note_format": null,
     "person_id": null,
     "recurring_goal": null,
+    "serves": null,
     "status": "deleted",
     "traits": null,
     "version": 2
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"htmn3w\",\n  \"name\": \"Exercise\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"deleted\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": [\n    \"habit:a0g0jc\",\n    \"habit:rs21so\"\n  ],\n  \"action_path\": \"eat a meal\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 2\n}",
+   "text": "{\n  \"id\": \"htmn3w\",\n  \"name\": \"Exercise\",\n  \"action_id\": \"co2yzn\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"deleted\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": [\n    \"habit:a0g0jc\",\n    \"habit:rs21so\"\n  ],\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"eat a meal\",\n  \"default_name\": null,\n  \"cancelled_events\": null,\n  \"version\": 2\n}",
    "tool": "update_habit"
   },
   {
@@ -395,6 +407,7 @@
    "content": {
     "action_id": null,
     "action_path": null,
+    "also_serves": null,
     "cancelled_events": [],
     "circle_id": null,
     "default_name": "Family Example",
@@ -405,12 +418,13 @@
     "note_format": null,
     "person_id": "put4bk",
     "recurring_goal": null,
+    "serves": null,
     "status": "active",
     "traits": null,
     "version": 2
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"syc56c\",\n  \"name\": \"Family Example\",\n  \"action_id\": null,\n  \"person_id\": \"put4bk\",\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": [],\n  \"action_path\": null,\n  \"default_name\": \"Family Example\",\n  \"cancelled_events\": [],\n  \"version\": 2\n}",
+   "text": "{\n  \"id\": \"syc56c\",\n  \"name\": \"Family Example\",\n  \"action_id\": null,\n  \"person_id\": \"put4bk\",\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": [],\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": null,\n  \"default_name\": \"Family Example\",\n  \"cancelled_events\": [],\n  \"version\": 2\n}",
    "tool": "get_habit"
   }
  ],
@@ -1364,6 +1378,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -1468,6 +1484,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -1505,6 +1523,8 @@
         "[{\"id\":\"what_matters\",\"name\":\"What matters\",\"summary_prompt\":\"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\"log_prompt\":\"What changed in what matters to them, and what in the event showed it.\"}]",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1513,6 +1533,8 @@
         "active",
         "Do what I said I would, and keep contact going -- reliable to myself too.",
         "[{\"kind\":\"continuity\",\"last_within_days\":14,\"next_within_days\":14},{\"kind\":\"follow_through\"},{\"kind\":\"count\",\"target\":1,\"interval_days\":14,\"zero_at_days\":30,\"noun\":\"meetings\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -1529,6 +1551,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1541,6 +1565,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -1549,6 +1575,8 @@
         "active",
         "Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.",
         "[{\"kind\":\"judgment\",\"rubric\":\"How much effort and attention did I give them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]},{\"kind\":\"judgment\",\"engagement_type\":\"for\",\"rubric\":\"How much effort did I put into doing this for them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -1614,6 +1642,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ]
       ]
@@ -1652,6 +1682,8 @@
         "",
         "",
         "{\"parts\":{\"reliable\":[{\"id\":\"onvtja\",\"kind\":\"spacing\",\"action\":\"co2yzn\",\"max_gap_hours\":6,\"exceptions\":[{\"actions\":[\"3dnjav\"],\"reset_hours\":1}]}]}}",
+        "",
+        "",
         "",
         "1"
        ]
@@ -1692,6 +1724,8 @@
         "",
         "",
         "[\"habit:a0g0jc\",\"habit:rs21so\"]",
+        "",
+        "",
         "1"
        ]
       ]
@@ -1765,6 +1799,8 @@
         "",
         "",
         "[\"habit:htmn3w\"]",
+        "",
+        "",
         "1"
        ]
       ]
@@ -1909,6 +1945,8 @@
         "",
         "",
         "[\"habit:a0g0jc\",\"habit:rs21so\"]",
+        "",
+        "",
         "2"
        ],
        [
@@ -1923,6 +1961,8 @@
         "",
         "",
         "[]",
+        "",
+        "",
         "2"
        ]
       ]
@@ -2248,6 +2288,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ],
        [
@@ -2258,6 +2300,8 @@
         "",
         "",
         "active",
+        "",
+        "",
         "",
         "",
         "",
@@ -2276,6 +2320,8 @@
         "",
         "{\"parts\":{\"reliable\":[{\"id\":\"onvtja\",\"kind\":\"spacing\",\"action\":\"co2yzn\",\"max_gap_hours\":6,\"exceptions\":[{\"actions\":[\"3dnjav\"],\"reset_hours\":1}]}]}}",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -2290,6 +2336,8 @@
         "",
         "",
         "[\"habit:a0g0jc\",\"habit:rs21so\"]",
+        "",
+        "",
         "2"
        ],
        [
@@ -2304,6 +2352,8 @@
         "",
         "",
         "[]",
+        "",
+        "",
         "2"
        ]
       ]
@@ -2443,6 +2493,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ],
        [

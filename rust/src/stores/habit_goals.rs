@@ -204,7 +204,7 @@ fn sub_goal_problems(goal: &RecurringGoal) -> Vec<String> {
         return problems;
     }
     // Would the goals made for a period be refused?
-    let template = Template { habit_id: "habit".into(), name: "goal".into(), goal: goal.clone() };
+    let template = Template { habit_id: "habit".into(), name: "goal".into(), goal: goal.clone(), ..Template::default() };
     let start = NaiveDate::from_ymd_opt(2026, 1, 1).unwrap_or_default();
     let (_, end) = period_of(start, period);
     let zone = chrono_tz::UTC;
@@ -268,12 +268,16 @@ pub fn next_period(day: NaiveDate, period: Period) -> (NaiveDate, NaiveDate) {
 }
 
 /// A habit with a recurring goal, as goals are made from it.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Template {
     pub habit_id: String,
     /// The habit's name: its goals' title, unless the template gives one.
     pub name: String,
     pub goal: RecurringGoal,
+    /// The goal the habit serves: its goals' parent, while that's open.
+    pub serves: Option<String>,
+    /// The other goals the habit also serves: its goals' also_serves.
+    pub also_serves: Option<Vec<String>>,
 }
 
 /// The last day of a deadline ("2026-11-07" or "2026-11-07T17:00").
@@ -306,9 +310,11 @@ pub fn renew(goals: &mut Vec<Goal>, templates: &[Template], zone: &Tz, now: Naiv
     let mut changed = Vec::new();
     for template in templates {
         let Some(period) = template.goal.period else { continue };
-        // Its goals, not their sub-goals.
+        // Its goals, not their sub-goals (under one of its goals; a goal
+        // of its own sits under the goal the habit serves).
+        let ours = |id: Option<&str>| set(id).and_then(habit_of_id) == Some(template.habit_id.as_str());
         let theirs: Vec<usize> = (0..goals.len())
-            .filter(|i| set(goals[*i].habit_id.as_deref()) == Some(template.habit_id.as_str()) && set(goals[*i].parent_id.as_deref()).is_none())
+            .filter(|i| set(goals[*i].habit_id.as_deref()) == Some(template.habit_id.as_str()) && !ours(goals[*i].parent_id.as_deref()))
             .collect();
         if theirs.iter().any(|i| goals[*i].status.is_some_and(|s| !s.is_closed())) {
             continue;
@@ -353,7 +359,17 @@ pub fn renew(goals: &mut Vec<Goal>, templates: &[Template], zone: &Tz, now: Naiv
         }
         let begun = start.and_hms_opt(0, 0, 0).unwrap_or(now);
         let from = last.and_then(|i| last_change(&goals[i], zone)).map_or(begun, |closed| closed.max(begun)).min(now);
-        let made = made(template, start, end, from, zone);
+        let mut made = made(template, start, end, from, zone);
+        // Under the goal the habit serves, while that's open; also serving
+        // those that are goals.
+        let open = |id: &str| goals.iter().any(|g| g.id.as_deref() == Some(id) && g.status.is_some_and(|s| !s.is_closed()));
+        let known = |id: &str| goals.iter().any(|g| g.id.as_deref() == Some(id));
+        if let Some(goal) = made.first_mut() {
+            goal.parent_id = set(template.serves.as_deref()).filter(|id| open(id)).map(str::to_string);
+            let also: Vec<String> =
+                template.also_serves.iter().flatten().map(|id| id.trim().to_string()).filter(|id| known(id) && goal.parent_id.as_deref() != Some(id.as_str())).collect();
+            goal.also_serves = (!also.is_empty()).then_some(also);
+        }
         changed.extend(made.iter().filter_map(|g| g.id.clone()));
         goals.extend(made);
     }

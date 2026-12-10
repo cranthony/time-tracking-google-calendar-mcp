@@ -293,8 +293,13 @@ impl App {
     pub fn traits(&self) -> anyhow::Result<Traits> {
         built(&self.traits, || {
             let (_, sheets, id) = self.spreadsheet()?;
-            Traits::ensure(&sheets, &id)
+            Ok(Traits::ensure(&sheets, &id)?.with_goal_ids(self.goal_ids_fn()))
         })
+    }
+
+    fn goal_ids_fn(&self) -> crate::stores::goals::GoalIds {
+        let me = self.me();
+        Arc::new(move || me.goals()?.ids())
     }
 
     fn trait_ids_fn(&self) -> crate::stores::people::TraitIds {
@@ -329,7 +334,7 @@ impl App {
                     traits: me.traits()?.all()?.iter().filter_map(|t| named(&t.id, &t.name)).collect(),
                 })
             });
-            Ok(Habits::ensure(&sheets, &id, Some(scopes), Some(self.trait_ids_fn()))?.with_targets(targets))
+            Ok(Habits::ensure(&sheets, &id, Some(scopes), Some(self.trait_ids_fn()))?.with_targets(targets).with_goal_ids(self.goal_ids_fn()))
         })
     }
 

@@ -39,6 +39,10 @@ pub enum GoalField {
     WithIds,
     #[serde(rename = "for_ids")]
     ForIds,
+    #[serde(rename = "ongoing")]
+    Ongoing,
+    #[serde(rename = "also_serves")]
+    AlsoServes,
 }
 
 /// A goal as create_goal and update_goals take it (see get_goals).
@@ -97,6 +101,12 @@ pub struct GoalInput {
     /// in with_ids, a plain circle's members included). Circles as in
     /// with_ids.
     pub for_ids: Option<Vec<crate::attendees::Named>>,
+    /// Whether it's ongoing: a why that's never finished (see get_goals)
+    /// -- no deadline, never done or missed. Made ongoing, a goal drops
+    /// its deadline and activate_when.
+    pub ongoing: Option<bool>,
+    /// The other goals it also serves, besides its parent (ids).
+    pub also_serves: Option<Vec<String>>,
     /// The version you last read (see get_goals), to change one.
     pub version: Option<i64>,
 }
@@ -134,6 +144,8 @@ impl From<GoalInput> for Goal {
             deadline_rule,
             activate_when: input.activate_when,
             habit_id: None,
+            ongoing: input.ongoing,
+            also_serves: input.also_serves,
             version: input.version,
         }
     }
@@ -178,11 +190,20 @@ pub struct GoalDelete {
 // -- the tools ------------------------------------------------------------------
 
 /// The user's goals: outcomes they mean to reach and can mark done (not
-/// ongoing practices -- those are habits). By default the inactive and
-/// active ones, not done, missed or obsolete ones; every depth, each with its
+/// ongoing practices -- those are habits), and the whys above them. By
+/// default the inactive and active ones, not done, missed or obsolete ones; every depth, each with its
 /// parent_id and path (its parents' titles, outermost first). A goal
-/// can sit under another to any depth: a sub-goal is a piece of reaching
-/// its parent, and required says whether its parent needs it done.
+/// can sit under another to any depth: a parent is the why of its
+/// sub-goals, and a sub-goal a how of its parent -- a piece of reaching
+/// it -- and required says whether its parent needs it done. An ongoing
+/// goal (ongoing: true) is a why that's never finished ("Serve others"):
+/// no deadline, never done or missed, only set aside (inactive) or
+/// retired (obsolete); its parent, if any, is ongoing too, and the user's
+/// purposes are a tree of them, with dated goals, habits and traits
+/// under them (habits' and traits' serves). also_serves lists the other
+/// goals a goal serves too, besides its parent. When adding a goal, give
+/// it the parent it serves if one plainly fits, and otherwise leave it at
+/// the top level and say so -- never guess.
 /// A priority (0 the most, as actions'; optional) says how much it
 /// matters: without one, a goal takes its nearest parent's that has one,
 /// and with none up its tree it's treated as 3. A background_color
@@ -204,7 +225,7 @@ pub struct GoalDelete {
 /// {after_goal: {id, days | minutes}} (after another goal's) -- and due,
 /// when that falls ("2026-11-01" or "2026-11-01T17:00"; none until one
 /// measured from its start starts). Every open goal needs a deadline,
-/// and an active one a due. An inactive goal can wait to be activated
+/// and an active one a due -- but an ongoing one, which has none. An inactive goal can wait to be activated
 /// (activate_when): {after: [{goal_closed: id} (done, missed or
 /// obsolete) | {at: a date or a date and time} | {before_parent: {days
 /// | minutes}} (that long before its parent's due, following it as it
@@ -262,7 +283,8 @@ pub fn get_goal(app: &App, id_or_title: String) -> Result<ListedGoal, ToolError>
     app.goals()?.get_goal(&id_or_title, &zone).map_err(refused)
 }
 
-/// Add a goal (see get_goals): a title, a deadline, and optionally
+/// Add a goal (see get_goals): a title, a deadline (none for an ongoing
+/// one), and optionally ongoing, also_serves,
 /// parent_id (the goal it's a piece of), required, priority, background_color,
 /// expected_minutes, activate_when, description, definition_of_done
 /// (each with its format: markdown for yours), attribution_hints,

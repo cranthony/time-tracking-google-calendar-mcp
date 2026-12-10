@@ -834,6 +834,7 @@ fn with_templates(f: &Fixture) -> Goals {
             habit_id: "hab1".into(),
             name: "Call Mom".into(),
             goal: habit_goals::RecurringGoal { period: Some(habit_goals::Period::Week), ..Default::default() },
+            ..Template::default()
         };
         Ok(Some((vec![template], ZONE)))
     });
@@ -871,7 +872,7 @@ fn moving_a_habits_goal_moves_its_sub_goals_and_when_they_start() {
     let templates: TemplatesFn = Arc::new(|| {
         let shop = json!({"key": "shop", "title": "Shop", "deadline": {"days": 2}, "activate_when": {"after": [{"before_parent": {"days": 7}}]}});
         let goal = habit_goals::RecurringGoal { period: Some(habit_goals::Period::Quarter), sub_goals: Some(vec![serde_json::from_value(shop).unwrap()]), ..Default::default() };
-        Ok(Some((vec![Template { habit_id: "hab2".into(), name: "Dinner".into(), goal }], ZONE)))
+        Ok(Some((vec![Template { habit_id: "hab2".into(), name: "Dinner".into(), goal, ..Template::default() }], ZONE)))
     });
     let goals = f.goals.clone().with_renewal(Renewal { habits_tab: f.goals.whole_tab(), templates });
     let _held = WRITE_LOCK.hold();
@@ -933,4 +934,66 @@ fn a_status_change_keeps_the_note_left_with_it() {
     ]);
     f.change(&[], vec![edit(json!({"id": id, "history": given.clone()}))], vec![]).unwrap();
     assert_eq!(f.get(&id)["history"], given);
+}
+
+#[test]
+fn an_ongoing_goal_has_no_deadline_and_is_never_done_or_missed() {
+    let f = fixture();
+
+    let why = f.create(json!({"title": "Be a fount of life", "ongoing": true})).unwrap();
+    let listed = f.get(&why);
+    assert_eq!((listed["ongoing"].clone(), listed["status"].clone(), listed["due"].clone()), (json!(true), json!("active"), Value::Null));
+    let serve = f.create(json!({"title": "Serve others", "ongoing": true, "parent_id": why, "priority": 1})).unwrap();
+    assert_eq!(f.get(&serve)["path"], json!(["Be a fount of life"]));
+
+    refused(f.create(json!({"title": "Shine", "ongoing": true, "deadline": "2026-11-01"})), "is ongoing, so it has no deadline");
+    refused(f.change(&[], vec![edit(json!({"id": serve, "status": "done"}))], vec![]), "is ongoing, so it's never done: retire it as obsolete");
+    // Set aside, or retired.
+    f.change(&[], vec![edit(json!({"id": serve, "status": "inactive"}))], vec![]).unwrap();
+    f.change(&[], vec![edit(json!({"id": serve, "status": "active"}))], vec![]).unwrap();
+
+    // A dated goal under it: it takes its priority, and isn't measured from
+    // its deadline, which it doesn't have.
+    let favor = f.create(json!({"title": "Help a friend move", "parent_id": serve, "deadline": "2026-11-01"})).unwrap();
+    assert_eq!(f.get(&favor)["path"], json!(["Be a fount of life", "Serve others"]));
+    let all = f.goals.all().unwrap();
+    assert_eq!(priority_of(all.iter().find(|g| g.id.as_deref() == Some(favor.as_str())).unwrap(), &all), 1);
+    refused(
+        f.create(json!({"title": "Pack", "parent_id": serve, "deadline_rule": {"before_parent": {"days": 1}}})),
+        "measured from its parent's, but its parent is ongoing",
+    );
+    // An ongoing goal can't be under one that ends.
+    refused(f.create(json!({"title": "Forever", "ongoing": true, "parent_id": favor})), "its parent must be ongoing too");
+
+    // Made ongoing, a goal drops its deadline.
+    let dated = f.create(json!({"title": "Speak truth", "deadline": "2026-12-01"})).unwrap();
+    f.change(&[], vec![edit(json!({"id": dated, "ongoing": true, "parent_id": why}))], vec![]).unwrap();
+    let made = f.get(&dated);
+    assert_eq!((made["ongoing"].clone(), made["deadline"].clone()), (json!(true), Value::Null));
+}
+
+#[test]
+fn a_goal_also_serves_others_until_they_re_deleted() {
+    let f = fixture();
+
+    let light = f.create(json!({"title": "Be a light", "ongoing": true})).unwrap();
+    let serve = f.create(json!({"title": "Serve others", "ongoing": true})).unwrap();
+    let teach = f.create(json!({"title": "Teach a class", "parent_id": serve, "deadline": "2026-11-01", "also_serves": [light]})).unwrap();
+    assert_eq!(f.get(&teach)["also_serves"], json!([light]));
+
+    refused(f.change(&[], vec![edit(json!({"id": teach, "also_serves": [serve]}))], vec![]), "its parent, which it serves already");
+    refused(f.change(&[], vec![edit(json!({"id": teach, "also_serves": ["nope"]}))], vec![]), "'nope', which isn't a goal");
+    refused(f.change(&[], vec![edit(json!({"id": teach, "also_serves": [teach]}))], vec![]), "can't name the goal itself");
+
+    let changed = f.change(&[], vec![], vec![GoalRemoval { goal_id: light.clone(), if_version: Some(1) }]).unwrap();
+    assert!(changed.goals.iter().any(|g| g.id.as_deref() == Some(teach.as_str())));
+    assert_eq!(f.get(&teach)["also_serves"], Value::Null);
+}
+
+#[test]
+fn what_a_habit_or_trait_serves_is_checked_against_the_goals() {
+    let ids = vec!["why".to_string(), "also".to_string()];
+    assert!(serves_problems("habit h", Some("why"), Some(&["also".to_string()]), &ids).is_empty());
+    assert_eq!(serves_problems("habit h", Some("nope"), None, &ids), vec!["habit h's serves 'nope' isn't a goal (get_goals lists them)"]);
+    assert_eq!(serves_problems("trait t", Some("why"), Some(&["why".to_string()]), &ids), vec!["trait t's also_serves names 'why', the goal it serves already"]);
 }

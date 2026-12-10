@@ -7354,7 +7354,7 @@
     }
   },
   {
-    "description": "The traits: how the user wants to be with people (and with\nthemselves), in order -- by default the active ones (rated) and those\nturned off (kept, but not rated for now), not archived ones\n(retired). Each has an id (fixed when it's created, and what a\nperson's traits name), name, definition, techniques, icon, parts and\nscoring. Its techniques, if it has any, are the user's own ways of\ndeveloping it, in order -- each plain text, at most 2000 characters\n(\"Name the emotion I'm avoiding by distracting myself\"): when planning\nor reviewing time where a trait is at stake, a fitting one can be\noffered as a reminder, in the user's words. Its\nicon, if it has one, is SVG markup the app draws for it: at most 8192\ncharacters, an <svg> with a viewBox, one colour -- every fill and\nstroke currentColor or none (set fill=\"currentColor\" on the <svg> so\nshapes without one take it too), the app tinting it -- with no\nscripts, foreignObject, images, styles, links (<a>) or animations, no\non* attributes, and href and url() only to a #fragment within it. Each part\nis {\"id\": ..., \"kind\": ..., \"engagement_type\": \"with\", ...}: id is the\npart's own, made when it's added and never changed -- its judgments and\nweight are kept under it, so keep it on a part you send back, and leave\nit out of a new one; engagement_type \"with\" (the default) reads the\nevents the person was at with the user, \"for\" those the user did for\nthem while they weren't there. A trait's score (0-100) combines its\nparts' scores as its scoring says, leaving out any with nothing to rate\nit by: without scoring, their plain mean. Scoring is an aggregation,\nas are a person's and a circle's (see get_scoring_defaults for its\nfields): a trait's weights are by part id, {\"weights\": {\"<part id>\":\n2}} counting that part twice. The kinds:\n\"judgment\" -- each event judged by the assistant on its own, never by\nasking the user, for one person or a named group, against a \"rubric\"\n(the question: \"Was this activity or place new?\") on a scale of\n\"ratings\" ({\"0\": \"The activity and place were routine\", \"1\": \"There\nwas a twist on the activity or place\", \"2\": \"The activity or the\nplace were new\", \"3\": \"Both were new, or it was otherwise\nadventurous\"}) -- optionally with a \"neutral\" rating, the one that\nsays nothing either way (\"Nothing came up\"), which the app shows as\nneither good nor bad (it doesn't change the score) -- from the \"facts\"\nit names: \"action\" (what was done),\n\"action_history\" (what's been done with them before), \"location\",\n\"location_history\" (where they've been together before),\n\"general_notes\" (the event's notes) and any of the trait's own facts\nas \"fact:<fact id>\" (its summary of the person, as it is now), each a\nname or {\"fact\": \"action_history\", \"lookback_days\": 90} (history facts\nlook back 30 days by default),\nand scored over the person's events in its last \"window_days\" (30\nby default) as its \"scoring\" says: {\"weight_by\": \"event\" (each\njudgment counts once, the default) or \"duration\" (each by its event's\nlength), \"statistic\": \"mean\" (the default) or \"percentile\" (with\n\"percentile\": 0-100 -- the lowest rating with at least that share of\nthe judgments, or of their time, at or below it; 0 the lowest, 100 the\nhighest), \"limit\" and \"limit_by\": only the judgments of the \"best\"\n(highest rated), \"worst\" or most \"recent\" limit events, or -- weighted\nby duration -- limit hours, the last event cut short to fit};\n\"continuity\" (the last event ended within \"last_within_days\" of the\nday's end and the next starts within \"next_within_days\" after it,\nboth default 14: 100 for both, 50 for one, 0 for neither); \"count\"\n({\"kind\": \"count\", \"target\": 1, \"interval_days\": 21, \"zero_at_days\":\n42, \"noun\": \"visits\"}), \"duration\" (with \"target_min\") and\n\"follow_through\" (\"penalty\", \"recovery\", \"look_back_days\"), as the\nmeasures of the same kind -- follow_through counting the events the\nuser cancelled: said in compaction didn't happen, or deleted with\ndelete_event's counts_against_follow_through, never a plan merely\nchanged; \"spacing\" ({\"kind\": \"spacing\", \"action\": \"<meals>\",\n\"max_gap_hours\": 6, \"exceptions\": [{\"actions\": [\"<sleep>\"],\n\"reset_hours\": 1}]}): a clock that each event of its action resets to\nmax_gap_hours left, stopped during an exception's events and, after\none, set to its reset_hours left (if given) -- each day scored as\nthe share of its time outside exceptions that the clock hadn't run\nout; \"schedule\" ({\"kind\": \"schedule\", \"action\": \"<work>\", \"from\":\n\"10:00\", \"to\": \"18:00\", \"measure\": \"covered\", \"days\": [\"mon\", \"tue\",\n\"wed\", \"thu\", \"fri\"], \"window_days\": 7, \"slack_minutes\": 60}): when\nits action's events happen -- each day it's on (days, weekdays \"mon\"\nto \"sun\", by default every day) scored by its window from \"from\" to\n\"to\" (\"HH:MM\" in the calendar's time zone; \"to\" before \"from\" crosses\nmidnight) as its measure says: \"starts\" 100 if an event starts in it,\nelse 0; \"ends\" the same for one ending in it; \"covered\" the share of\nit the events cover, slack_minutes (only for covered; 0 by default)\nforgiven -- and the part's score of a day the mean of the days it's\non in the window_days (7 by default) ending with it.\ncontinuity, count, duration and follow_through can take an\n\"action\" (an action or action group id) to count only its events. A\ntrait's facts are what it keeps about each person it applies to, for\nits judgments: each {\"id\", \"name\", \"summary_prompt\", \"log_prompt\"?} --\nid made from the name when it's added, and never changed; the\nsummary_prompt says what its summary of a person keeps, and how\n(compaction rewrites a person's summary whole when an event's notes\nshow something new, logging what changed on the event, as the\nlog_prompt says). A person's summaries are in get_people's facts, and\nthe logs in get_fact_logs. A person's traits can select which traits\napply to them, give them their own parts for any, and say how they\ncombine (see create_person). problems lists anything wrong with a\ntrait edited by hand; a bad part isn't rated. Read-only.",
+    "description": "The traits: how the user wants to be with people (and with\nthemselves), in order -- by default the active ones (rated) and those\nturned off (kept, but not rated for now), not archived ones\n(retired). Each has an id (fixed when it's created, and what a\nperson's traits name), name, definition, techniques, icon, parts and\nscoring. Its techniques, if it has any, are the user's own ways of\ndeveloping it, in order -- each plain text, at most 2000 characters\n(\"Name the emotion I'm avoiding by distracting myself\"): when planning\nor reviewing time where a trait is at stake, a fitting one can be\noffered as a reminder, in the user's words. Its\nicon, if it has one, is SVG markup the app draws for it: at most 8192\ncharacters, an <svg> with a viewBox, one colour -- every fill and\nstroke currentColor or none (set fill=\"currentColor\" on the <svg> so\nshapes without one take it too), the app tinting it -- with no\nscripts, foreignObject, images, styles, links (<a>) or animations, no\non* attributes, and href and url() only to a #fragment within it. Each part\nis {\"id\": ..., \"kind\": ..., \"engagement_type\": \"with\", ...}: id is the\npart's own, made when it's added and never changed -- its judgments and\nweight are kept under it, so keep it on a part you send back, and leave\nit out of a new one; engagement_type \"with\" (the default) reads the\nevents the person was at with the user, \"for\" those the user did for\nthem while they weren't there. A trait's score (0-100) combines its\nparts' scores as its scoring says, leaving out any with nothing to rate\nit by: without scoring, their plain mean. Scoring is an aggregation,\nas are a person's and a circle's (see get_scoring_defaults for its\nfields): a trait's weights are by part id, {\"weights\": {\"<part id>\":\n2}} counting that part twice. The kinds:\n\"judgment\" -- each event judged by the assistant on its own, never by\nasking the user, for one person or a named group, against a \"rubric\"\n(the question: \"Was this activity or place new?\") on a scale of\n\"ratings\" ({\"0\": \"The activity and place were routine\", \"1\": \"There\nwas a twist on the activity or place\", \"2\": \"The activity or the\nplace were new\", \"3\": \"Both were new, or it was otherwise\nadventurous\"}) -- optionally with a \"neutral\" rating, the one that\nsays nothing either way (\"Nothing came up\"), which the app shows as\nneither good nor bad (it doesn't change the score) -- from the \"facts\"\nit names: \"action\" (what was done),\n\"action_history\" (what's been done with them before), \"location\",\n\"location_history\" (where they've been together before),\n\"general_notes\" (the event's notes) and any of the trait's own facts\nas \"fact:<fact id>\" (its summary of the person, as it is now), each a\nname or {\"fact\": \"action_history\", \"lookback_days\": 90} (history facts\nlook back 30 days by default),\nand scored over the person's events in its last \"window_days\" (30\nby default) as its \"scoring\" says: {\"weight_by\": \"event\" (each\njudgment counts once, the default) or \"duration\" (each by its event's\nlength), \"statistic\": \"mean\" (the default) or \"percentile\" (with\n\"percentile\": 0-100 -- the lowest rating with at least that share of\nthe judgments, or of their time, at or below it; 0 the lowest, 100 the\nhighest), \"limit\" and \"limit_by\": only the judgments of the \"best\"\n(highest rated), \"worst\" or most \"recent\" limit events, or -- weighted\nby duration -- limit hours, the last event cut short to fit};\n\"continuity\" (the last event ended within \"last_within_days\" of the\nday's end and the next starts within \"next_within_days\" after it,\nboth default 14: 100 for both, 50 for one, 0 for neither); \"count\"\n({\"kind\": \"count\", \"target\": 1, \"interval_days\": 21, \"zero_at_days\":\n42, \"noun\": \"visits\"}), \"duration\" (with \"target_min\") and\n\"follow_through\" (\"penalty\", \"recovery\", \"look_back_days\"), as the\nmeasures of the same kind -- follow_through counting the events the\nuser cancelled: said in compaction didn't happen, or deleted with\ndelete_event's counts_against_follow_through, never a plan merely\nchanged; \"spacing\" ({\"kind\": \"spacing\", \"action\": \"<meals>\",\n\"max_gap_hours\": 6, \"exceptions\": [{\"actions\": [\"<sleep>\"],\n\"reset_hours\": 1}]}): a clock that each event of its action resets to\nmax_gap_hours left, stopped during an exception's events and, after\none, set to its reset_hours left (if given) -- each day scored as\nthe share of its time outside exceptions that the clock hadn't run\nout; \"schedule\" ({\"kind\": \"schedule\", \"action\": \"<work>\", \"from\":\n\"10:00\", \"to\": \"18:00\", \"measure\": \"covered\", \"days\": [\"mon\", \"tue\",\n\"wed\", \"thu\", \"fri\"], \"window_days\": 7, \"slack_minutes\": 60}): when\nits action's events happen -- each day it's on (days, weekdays \"mon\"\nto \"sun\", by default every day) scored by its window from \"from\" to\n\"to\" (\"HH:MM\" in the calendar's time zone; \"to\" before \"from\" crosses\nmidnight) as its measure says: \"starts\" 100 if an event starts in it,\nelse 0; \"ends\" the same for one ending in it; \"covered\" the share of\nit the events cover, slack_minutes (only for covered; 0 by default)\nforgiven -- and the part's score of a day the mean of the days it's\non in the window_days (7 by default) ending with it.\ncontinuity, count, duration and follow_through can take an\n\"action\" (an action or action group id) to count only its events. A\ntrait's facts are what it keeps about each person it applies to, for\nits judgments: each {\"id\", \"name\", \"summary_prompt\", \"log_prompt\"?} --\nid made from the name when it's added, and never changed; the\nsummary_prompt says what its summary of a person keeps, and how\n(compaction rewrites a person's summary whole when an event's notes\nshow something new, logging what changed on the event, as the\nlog_prompt says). A person's summaries are in get_people's facts, and\nthe logs in get_fact_logs. A person's traits can select which traits\napply to them, give them their own parts for any, and say how they\ncombine (see create_person). serves is the goal a trait serves -- why\nthe user wants to be so, often an ongoing goal (see get_goals) -- and\nalso_serves the others it serves too (goal ids). problems lists anything wrong with a\ntrait edited by hand; a bad part isn't rated. Read-only.",
     "inputSchema": {
       "properties": {
         "statuses": {
@@ -7465,6 +7465,21 @@
             "icon": {
               "type": [
                 "string",
+                "null"
+              ]
+            },
+            "serves": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
                 "null"
               ]
             },
@@ -7585,6 +7600,23 @@
                 "null"
               ]
             },
+            "serves": {
+              "description": "The goal it serves: why the user wants to be so (a goal's id, often\nan ongoing one).",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides serves (ids).",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "version": {
               "description": "Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.",
               "type": [
@@ -7680,6 +7712,23 @@
             "null"
           ]
         },
+        "serves": {
+          "description": "The goal it serves: why the user wants to be so (a goal's id, often\nan ongoing one).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "also_serves": {
+          "description": "The other goals it also serves, besides serves (ids).",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "version": {
           "description": "Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.",
           "type": [
@@ -7705,7 +7754,9 @@
               "techniques",
               "icon",
               "scoring",
-              "facts"
+              "facts",
+              "serves",
+              "also_serves"
             ],
             "type": "string"
           },
@@ -7802,6 +7853,23 @@
                 "null"
               ]
             },
+            "serves": {
+              "description": "The goal it serves: why the user wants to be so (a goal's id, often\nan ongoing one).",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides serves (ids).",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "version": {
               "description": "Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.",
               "type": [
@@ -7889,6 +7957,23 @@
         },
         "techniques": {
           "description": "How to develop it, in order: each a plain-text technique (see\nget_traits).",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "serves": {
+          "description": "The goal it serves: why the user wants to be so (a goal's id, often\nan ongoing one).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "also_serves": {
+          "description": "The other goals it also serves, besides serves (ids).",
           "items": {
             "type": "string"
           },
@@ -14156,7 +14241,7 @@
     }
   },
   {
-    "description": "The user's habits: by default the active ones, not archived (set\naside) or deleted ones. Each is about the user's events with one\naction, or with any action under one action group (action_id, with\nits action_path) -- or is a person's or circle's habit (person_id or\ncircle_id): some of their traits, as they're scored for them, on the\nhabit graph (see create_habit). An action's habit is rated by traits as a person is: its traits\nsay which apply (by default every active one) and give it its own\nparts -- its own rubrics -- for any (see create_habit). Each has an\nid, name, status and note (what it's for, and what doing it well\nlooks like). Each also has cancelled_events: the events the user\ncancelled that count against its follow-through, newest first, as a\nperson's (see get_people). Its events' judgments are kept under\n\"habit:<id>\", as a person's are under their id. Each also has\nfoundations: the habits (each as \"habit:<id>\") it's built on, on the\nuser's habit graph. Read-only.",
+    "description": "The user's habits: by default the active ones, not archived (set\naside) or deleted ones. Each is about the user's events with one\naction, or with any action under one action group (action_id, with\nits action_path) -- or is a person's or circle's habit (person_id or\ncircle_id): some of their traits, as they're scored for them, on the\nhabit graph (see create_habit). An action's habit is rated by traits as a person is: its traits\nsay which apply (by default every active one) and give it its own\nparts -- its own rubrics -- for any (see create_habit). Each has an\nid, name, status and note (what it's for, and what doing it well\nlooks like). Each also has cancelled_events: the events the user\ncancelled that count against its follow-through, newest first, as a\nperson's (see get_people). Its events' judgments are kept under\n\"habit:<id>\", as a person's are under their id. Each also has\nfoundations: the habits (each as \"habit:<id>\") it's built on, on the\nuser's habit graph -- what it needs first, not why it's done. Why is\nserves: the goal it serves, often an ongoing one (see get_goals), and\nalso_serves the others it serves too (goal ids); a recurring goal's\nhabit makes its goals under the goal it serves, while that's open.\nRead-only.",
     "inputSchema": {
       "properties": {
         "statuses": {
@@ -14441,6 +14526,21 @@
               ]
             },
             "foundations": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "serves": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
               "items": {
                 "type": "string"
               },
@@ -14941,6 +15041,21 @@
           ]
         },
         "foundations": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "serves": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "also_serves": {
           "items": {
             "type": "string"
           },
@@ -15684,6 +15799,23 @@
                 "null"
               ]
             },
+            "serves": {
+              "description": "The goal it serves: why it's done (a goal's id, often an ongoing\none). A recurring goal's habit makes its goals under it, while\nit's open.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides serves (ids).",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "version": {
               "description": "Goes up by one each time it changes. Give it to an update (and to a delete, as if_version): it's the version you last read, required -- one saved before versions is version 0 -- changed since, the change is refused; on a conflict, read it again: if what changed elsewhere is in fields you aren't changing, make your change again on it as it is now; if it's in fields you're changing, or it was deleted (or, deleting it, it was changed since), stop and ask the user -- showing what changed and what you meant to do -- and never overwrite their change, or put back what was deleted, without their OK.",
               "type": [
@@ -16348,6 +16480,21 @@
                 "null"
               ]
             },
+            "serves": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "action_path": {
               "type": [
                 "string",
@@ -16752,7 +16899,9 @@
               "note",
               "note_format",
               "traits",
-              "foundations"
+              "foundations",
+              "serves",
+              "also_serves"
             ],
             "type": "string"
           },
@@ -16929,6 +17078,23 @@
               ]
             },
             "foundations": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "serves": {
+              "description": "The goal it serves: why it's done (a goal's id, often an ongoing\none). A recurring goal's habit makes its goals under it, while\nit's open.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides serves (ids).",
               "items": {
                 "type": "string"
               },
@@ -17415,6 +17581,21 @@
           ]
         },
         "foundations": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "serves": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "also_serves": {
           "items": {
             "type": "string"
           },
@@ -17976,7 +18157,7 @@
     }
   },
   {
-    "description": "The user's goals: outcomes they mean to reach and can mark done (not\nongoing practices -- those are habits). By default the inactive and\nactive ones, not done, missed or obsolete ones; every depth, each with its\nparent_id and path (its parents' titles, outermost first). A goal\ncan sit under another to any depth: a sub-goal is a piece of reaching\nits parent, and required says whether its parent needs it done.\nA priority (0 the most, as actions'; optional) says how much it\nmatters: without one, a goal takes its nearest parent's that has one,\nand with none up its tree it's treated as 3. A background_color\n(#rrggbb; optional) colors it in the app: without one, a goal takes\nits nearest parent's that has one, and with none up its tree, its\npriority's (see get_priority_colors); effective_color is its own or\nthe parent's it takes, none when it's its priority's. sort_order (optional)\nis the user's own order among goals that otherwise list alike (the\nsame priority, due the same day): the lowest first, those without one\nafter them; leave it as it is unless asked to reorder goals.\nEach has a title, an optional expected_minutes (how long it's\nexpected to take: a guide for comparing with the time spent, never\nenforced), a deadline -- {at: \"2026-11-01\"} (due at the end of that\nday) or {at: \"2026-11-01T17:00\"}, in the calendar's time zone; or\nmeasured from something, and kept so while it's open: {before_parent:\n{days | minutes}} (that far before its parent's; moving it to the top\nlevel unties it), {after_start: {days | minutes}} (after it becomes\nactive: days, the end of that many days after the day it started) or\n{after_goal: {id, days | minutes}} (after another goal's) -- and due,\nwhen that falls (\"2026-11-01\" or \"2026-11-01T17:00\"; none until one\nmeasured from its start starts). Every open goal needs a deadline,\nand an active one a due. An inactive goal can wait to be activated\n(activate_when): {after: [{goal_closed: id} (done, missed or\nobsolete) | {at: a date or a date and time} | {before_parent: {days\n| minutes}} (that long before its parent's due, following it as it\nmoves)] -- every one -- then\ndelay: \"next_day\" (the start of the day after) or {minutes}, and\nhold_while: [{active_at_least: n, priority?: {at_or_above | exactly:\na priority or \"own\"}}] (held back while that many other goals of that\npriority are active, its own parents and sub-goals not counted)}.\nReady and not held, it's activated -- dated when it became ready --\non its own (its inactive parents stay so); activating it by hand ignores it, and\neither way it's cleared -- as it is when the goal is closed (done,\nmissed or obsolete) while it waits. expected_start is when one waiting is\nexpected to be: when what it waits for is due, then its delay; none\nwhile it's held, or what it waits for has no due yet. A status (inactive, active, done, missed -- its\ndeadline passed without it -- or obsolete) and its history (each change of\nstatus and when, oldest first, each with the deadline in force at\nthat change, if it had one, and a note, if one was left with it --\nwhy it was marked done, say; started_at is when it first became\nactive, closed_at when it was done, missed or made obsolete). A missed\ngoal can be reopened with a new deadline, and its history keeps each\ndeadline it missed, so a goal can be missed and retried any number\nof times. Then a description and definition_of_done, each with its\nformat (description_format, definition_of_done_format: plain, html or\nmarkdown; none, it's HTML if it has tags, else plain text -- write\nyours in Markdown, and say so), and attribution_hints (a guide for\ntelling which events are for it).\nwith_ids are the people it's done with (who the user works on it\nalongside) and for_ids those it's done for, who aren't part of doing\nit (a promise to them, a gift, a favor): person ids from get_people,\nnever \"self\", and no one in both -- or circles from get_circles: a\nplain circle's id for all its members, {circle_id, except: [person\nids]} for all but those, and a community's for the community itself.\nA plain circle's member can't be in one while their circle is in the\nother.\nEvents are tagged with goals, apart from their actions (see\nlist_events' goals): tag an event with a goal only when the goal was\nopen (inactive or active) when the event started -- open now, or\nclosed_at after it started -- and the event clearly matches its\nattribution_hints, or with none its title -- never guess -- and\nwith the most specific goal that fits (a sub-goal rather than its\nparent). Read-only.",
+    "description": "The user's goals: outcomes they mean to reach and can mark done (not\nongoing practices -- those are habits), and the whys above them. By\ndefault the inactive and active ones, not done, missed or obsolete ones; every depth, each with its\nparent_id and path (its parents' titles, outermost first). A goal\ncan sit under another to any depth: a parent is the why of its\nsub-goals, and a sub-goal a how of its parent -- a piece of reaching\nit -- and required says whether its parent needs it done. An ongoing\ngoal (ongoing: true) is a why that's never finished (\"Serve others\"):\nno deadline, never done or missed, only set aside (inactive) or\nretired (obsolete); its parent, if any, is ongoing too, and the user's\npurposes are a tree of them, with dated goals, habits and traits\nunder them (habits' and traits' serves). also_serves lists the other\ngoals a goal serves too, besides its parent. When adding a goal, give\nit the parent it serves if one plainly fits, and otherwise leave it at\nthe top level and say so -- never guess.\nA priority (0 the most, as actions'; optional) says how much it\nmatters: without one, a goal takes its nearest parent's that has one,\nand with none up its tree it's treated as 3. A background_color\n(#rrggbb; optional) colors it in the app: without one, a goal takes\nits nearest parent's that has one, and with none up its tree, its\npriority's (see get_priority_colors); effective_color is its own or\nthe parent's it takes, none when it's its priority's. sort_order (optional)\nis the user's own order among goals that otherwise list alike (the\nsame priority, due the same day): the lowest first, those without one\nafter them; leave it as it is unless asked to reorder goals.\nEach has a title, an optional expected_minutes (how long it's\nexpected to take: a guide for comparing with the time spent, never\nenforced), a deadline -- {at: \"2026-11-01\"} (due at the end of that\nday) or {at: \"2026-11-01T17:00\"}, in the calendar's time zone; or\nmeasured from something, and kept so while it's open: {before_parent:\n{days | minutes}} (that far before its parent's; moving it to the top\nlevel unties it), {after_start: {days | minutes}} (after it becomes\nactive: days, the end of that many days after the day it started) or\n{after_goal: {id, days | minutes}} (after another goal's) -- and due,\nwhen that falls (\"2026-11-01\" or \"2026-11-01T17:00\"; none until one\nmeasured from its start starts). Every open goal needs a deadline,\nand an active one a due -- but an ongoing one, which has none. An inactive goal can wait to be activated\n(activate_when): {after: [{goal_closed: id} (done, missed or\nobsolete) | {at: a date or a date and time} | {before_parent: {days\n| minutes}} (that long before its parent's due, following it as it\nmoves)] -- every one -- then\ndelay: \"next_day\" (the start of the day after) or {minutes}, and\nhold_while: [{active_at_least: n, priority?: {at_or_above | exactly:\na priority or \"own\"}}] (held back while that many other goals of that\npriority are active, its own parents and sub-goals not counted)}.\nReady and not held, it's activated -- dated when it became ready --\non its own (its inactive parents stay so); activating it by hand ignores it, and\neither way it's cleared -- as it is when the goal is closed (done,\nmissed or obsolete) while it waits. expected_start is when one waiting is\nexpected to be: when what it waits for is due, then its delay; none\nwhile it's held, or what it waits for has no due yet. A status (inactive, active, done, missed -- its\ndeadline passed without it -- or obsolete) and its history (each change of\nstatus and when, oldest first, each with the deadline in force at\nthat change, if it had one, and a note, if one was left with it --\nwhy it was marked done, say; started_at is when it first became\nactive, closed_at when it was done, missed or made obsolete). A missed\ngoal can be reopened with a new deadline, and its history keeps each\ndeadline it missed, so a goal can be missed and retried any number\nof times. Then a description and definition_of_done, each with its\nformat (description_format, definition_of_done_format: plain, html or\nmarkdown; none, it's HTML if it has tags, else plain text -- write\nyours in Markdown, and say so), and attribution_hints (a guide for\ntelling which events are for it).\nwith_ids are the people it's done with (who the user works on it\nalongside) and for_ids those it's done for, who aren't part of doing\nit (a promise to them, a gift, a favor): person ids from get_people,\nnever \"self\", and no one in both -- or circles from get_circles: a\nplain circle's id for all its members, {circle_id, except: [person\nids]} for all but those, and a community's for the community itself.\nA plain circle's member can't be in one while their circle is in the\nother.\nEvents are tagged with goals, apart from their actions (see\nlist_events' goals): tag an event with a goal only when the goal was\nopen (inactive or active) when the event started -- open now, or\nclosed_at after it started -- and the event clearly matches its\nattribution_hints, or with none its title -- never guess -- and\nwith the most specific goal that fits (a sub-goal rather than its\nparent). Read-only.",
     "inputSchema": {
       "properties": {
         "statuses": {
@@ -18384,6 +18565,21 @@
                 "null"
               ]
             },
+            "ongoing": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "started_at": {
               "format": "date-time",
               "type": [
@@ -18757,6 +18953,21 @@
             "null"
           ]
         },
+        "ongoing": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "also_serves": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "started_at": {
           "format": "date-time",
           "type": [
@@ -19064,7 +19275,7 @@
     }
   },
   {
-    "description": "Add a goal (see get_goals): a title, a deadline, and optionally\nparent_id (the goal it's a piece of), required, priority, background_color,\nexpected_minutes, activate_when, description, definition_of_done\n(each with its format: markdown for yours), attribution_hints,\nwith_ids and for_ids. Active unless given a\nstatus; activating a goal leaves its inactive parents so. Its history\nstarts with its status, now, unless given one (to backdate it, say).\nA sub-goal can't be due after its parent, or be expected to take\nlonger, or be open (inactive or active) under a done, missed or\nobsolete one. A goal can't wait, through others, for itself, or for a\nparent to close, and a deadline can't be measured, through others,\nfrom its own. id is assigned\nunless given (a client's own, so it can name the goal before it's\nmade; the same create sent again gives the goal as it was made).\nReturns the goal and its id as created_id.",
+    "description": "Add a goal (see get_goals): a title, a deadline (none for an ongoing\none), and optionally ongoing, also_serves,\nparent_id (the goal it's a piece of), required, priority, background_color,\nexpected_minutes, activate_when, description, definition_of_done\n(each with its format: markdown for yours), attribution_hints,\nwith_ids and for_ids. Active unless given a\nstatus; activating a goal leaves its inactive parents so. Its history\nstarts with its status, now, unless given one (to backdate it, say).\nA sub-goal can't be due after its parent, or be expected to take\nlonger, or be open (inactive or active) under a done, missed or\nobsolete one. A goal can't wait, through others, for itself, or for a\nparent to close, and a deadline can't be measured, through others,\nfrom its own. id is assigned\nunless given (a client's own, so it can name the goal before it's\nmade; the same create sent again gives the goal as it was made).\nReturns the goal and its id as created_id.",
     "inputSchema": {
       "properties": {
         "goal": {
@@ -19378,6 +19589,23 @@
                     "$ref": "#/$defs/CircleExcept"
                   }
                 ]
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "ongoing": {
+              "description": "Whether it's ongoing: a why that's never finished (see get_goals)\n-- no deadline, never done or missed. Made ongoing, a goal drops\nits deadline and activate_when.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides its parent (ids).",
+              "items": {
+                "type": "string"
               },
               "type": [
                 "array",
@@ -19947,6 +20175,21 @@
                 "null"
               ]
             },
+            "ongoing": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "started_at": {
               "format": "date-time",
               "type": [
@@ -20118,7 +20361,9 @@
               "definition_of_done_format",
               "attribution_hints",
               "with_ids",
-              "for_ids"
+              "for_ids",
+              "ongoing",
+              "also_serves"
             ],
             "type": "string"
           },
@@ -20441,6 +20686,23 @@
                     "$ref": "#/$defs/CircleExcept"
                   }
                 ]
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "ongoing": {
+              "description": "Whether it's ongoing: a why that's never finished (see get_goals)\n-- no deadline, never done or missed. Made ongoing, a goal drops\nits deadline and activate_when.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides its parent (ids).",
+              "items": {
+                "type": "string"
               },
               "type": [
                 "array",
@@ -20832,6 +21094,21 @@
           "description": "The habit whose recurring goal it is, for one of its periods (its\nid is the habit's and the period's start: \"<habit id>_2026-11-01\").",
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "ongoing": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "also_serves": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },
@@ -21553,6 +21830,21 @@
                 "null"
               ]
             },
+            "ongoing": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "started_at": {
               "format": "date-time",
               "type": [
@@ -22060,6 +22352,23 @@
                 "null"
               ]
             },
+            "ongoing": {
+              "description": "Whether it's ongoing: a why that's never finished (see get_goals)\n-- no deadline, never done or missed. Made ongoing, a goal drops\nits deadline and activate_when.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "description": "The other goals it also serves, besides its parent (ids).",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "version": {
               "description": "The version you last read (see get_goals), to change one.",
               "type": [
@@ -22117,7 +22426,9 @@
                   "definition_of_done_format",
                   "attribution_hints",
                   "with_ids",
-                  "for_ids"
+                  "for_ids",
+                  "ongoing",
+                  "also_serves"
                 ],
                 "type": "string"
               },
@@ -22671,6 +22982,21 @@
               "description": "The habit whose recurring goal it is, for one of its periods (its\nid is the habit's and the period's start: \"<habit id>_2026-11-01\").",
               "type": [
                 "string",
+                "null"
+              ]
+            },
+            "ongoing": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "also_serves": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
                 "null"
               ]
             },

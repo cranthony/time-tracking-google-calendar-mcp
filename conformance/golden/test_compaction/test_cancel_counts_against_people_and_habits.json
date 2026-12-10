@@ -77,6 +77,7 @@
     }
    },
    "content": {
+    "also_serves": null,
     "definition": "Shows up.",
     "facts": null,
     "icon": null,
@@ -93,12 +94,13 @@
      }
     ],
     "scoring": null,
+    "serves": null,
     "status": "active",
     "techniques": null,
     "version": 1
    },
    "is_error": false,
-   "text": "{\n  \"id\": \"dependable\",\n  \"name\": \"Dependable\",\n  \"status\": \"active\",\n  \"definition\": \"Shows up.\",\n  \"parts\": [\n    {\n      \"id\": \"a0g0jc\",\n      \"kind\": \"follow_through\",\n      \"penalty\": 20,\n      \"recovery\": 30,\n      \"look_back_days\": 90,\n      \"action\": \"3dnjav\"\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"techniques\": null,\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"dependable\",\n  \"name\": \"Dependable\",\n  \"status\": \"active\",\n  \"definition\": \"Shows up.\",\n  \"parts\": [\n    {\n      \"id\": \"a0g0jc\",\n      \"kind\": \"follow_through\",\n      \"penalty\": 20,\n      \"recovery\": 30,\n      \"look_back_days\": 90,\n      \"action\": \"3dnjav\"\n    }\n  ],\n  \"scoring\": null,\n  \"facts\": null,\n  \"icon\": null,\n  \"techniques\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"version\": 1\n}",
    "tool": "create_trait"
   },
   {
@@ -113,6 +115,7 @@
     "habit": {
      "action_id": "3dnjav",
      "action_path": "eat a meal",
+     "also_serves": null,
      "cancelled_events": null,
      "circle_id": null,
      "default_name": null,
@@ -123,13 +126,14 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
     }
    },
    "is_error": false,
-   "text": "{\n  \"habit\": {\n    \"id\": \"rs21so\",\n    \"name\": \"Eat together\",\n    \"action_id\": \"3dnjav\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": null,\n    \"action_path\": \"eat a meal\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"rs21so\"\n}",
+   "text": "{\n  \"habit\": {\n    \"id\": \"rs21so\",\n    \"name\": \"Eat together\",\n    \"action_id\": \"3dnjav\",\n    \"person_id\": null,\n    \"circle_id\": null,\n    \"recurring_goal\": null,\n    \"status\": \"active\",\n    \"note\": null,\n    \"note_format\": null,\n    \"traits\": null,\n    \"foundations\": null,\n    \"serves\": null,\n    \"also_serves\": null,\n    \"action_path\": \"eat a meal\",\n    \"default_name\": null,\n    \"cancelled_events\": null,\n    \"version\": 1\n  },\n  \"created_id\": \"rs21so\"\n}",
    "tool": "create_habit"
   },
   {
@@ -1153,6 +1157,7 @@
     {
      "action_id": "3dnjav",
      "action_path": "eat a meal",
+     "also_serves": null,
      "cancelled_events": [
       {
        "action_ids": [
@@ -1180,13 +1185,14 @@
      "note_format": null,
      "person_id": null,
      "recurring_goal": null,
+     "serves": null,
      "status": "active",
      "traits": null,
      "version": 1
     }
    ],
    "is_error": false,
-   "text": "{\n  \"id\": \"rs21so\",\n  \"name\": \"Eat together\",\n  \"action_id\": \"3dnjav\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"action_path\": \"eat a meal\",\n  \"default_name\": null,\n  \"cancelled_events\": [\n    {\n      \"event_id\": \"a3ed657f83d6a4bc6c3589c096\",\n      \"summary\": \"Dinner\",\n      \"start\": \"2026-10-06T18:00:00-04:00\",\n      \"end\": \"2026-10-06T19:00:00-04:00\",\n      \"action_ids\": [\n        \"3dnjav\"\n      ],\n      \"engagement\": \"with\",\n      \"parts\": [\n        \"reliable/follow_through\",\n        \"dependable/a0g0jc\"\n      ],\n      \"cancelled_at\": \"2026-10-07T15:30:00-04:00\",\n      \"source\": \"compaction 92b5a6b5e7e4r1\"\n    }\n  ],\n  \"version\": 1\n}",
+   "text": "{\n  \"id\": \"rs21so\",\n  \"name\": \"Eat together\",\n  \"action_id\": \"3dnjav\",\n  \"person_id\": null,\n  \"circle_id\": null,\n  \"recurring_goal\": null,\n  \"status\": \"active\",\n  \"note\": null,\n  \"note_format\": null,\n  \"traits\": null,\n  \"foundations\": null,\n  \"serves\": null,\n  \"also_serves\": null,\n  \"action_path\": \"eat a meal\",\n  \"default_name\": null,\n  \"cancelled_events\": [\n    {\n      \"event_id\": \"a3ed657f83d6a4bc6c3589c096\",\n      \"summary\": \"Dinner\",\n      \"start\": \"2026-10-06T18:00:00-04:00\",\n      \"end\": \"2026-10-06T19:00:00-04:00\",\n      \"action_ids\": [\n        \"3dnjav\"\n      ],\n      \"engagement\": \"with\",\n      \"parts\": [\n        \"reliable/follow_through\",\n        \"dependable/a0g0jc\"\n      ],\n      \"cancelled_at\": \"2026-10-07T15:30:00-04:00\",\n      \"source\": \"compaction 92b5a6b5e7e4r1\"\n    }\n  ],\n  \"version\": 1\n}",
    "tool": "get_habits"
   },
   {
@@ -2351,6 +2357,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -2388,6 +2396,8 @@
         "[{\"id\":\"what_matters\",\"name\":\"What matters\",\"summary_prompt\":\"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\"log_prompt\":\"What changed in what matters to them, and what in the event showed it.\"}]",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -2396,6 +2406,8 @@
         "active",
         "Do what I said I would, and keep contact going -- reliable to myself too.",
         "[{\"kind\":\"continuity\",\"last_within_days\":14,\"next_within_days\":14},{\"kind\":\"follow_through\"},{\"kind\":\"count\",\"target\":1,\"interval_days\":14,\"zero_at_days\":30,\"noun\":\"meetings\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2412,6 +2424,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -2424,6 +2438,8 @@
         "",
         "",
         "",
+        "",
+        "",
         ""
        ],
        [
@@ -2432,6 +2448,8 @@
         "active",
         "Make an effort for them, including the attention I give them: the follow-through of thoughtfulness.",
         "[{\"kind\":\"judgment\",\"rubric\":\"How much effort and attention did I give them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]},{\"kind\":\"judgment\",\"engagement_type\":\"for\",\"rubric\":\"How much effort did I put into doing this for them?\",\"ratings\":{\"0\":\"Little effort, or my attention was elsewhere\",\"1\":\"Some effort or attention\",\"2\":\"Real effort, or my full attention\",\"3\":\"I went out of my way for them and was fully present\"},\"facts\":[\"action\",\"general_notes\"]}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2495,6 +2513,8 @@
         "[{\"id\":\"what_matters\",\"name\":\"What matters\",\"summary_prompt\":\"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\"log_prompt\":\"What changed in what matters to them, and what in the event showed it.\"}]",
         "",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -2503,6 +2523,8 @@
         "active",
         "Do what I said I would, and keep contact going -- reliable to myself too.",
         "[{\"id\":\"continuity\",\"kind\":\"continuity\",\"last_within_days\":14,\"next_within_days\":14},{\"id\":\"follow_through\",\"kind\":\"follow_through\"},{\"id\":\"count\",\"kind\":\"count\",\"target\":1,\"interval_days\":14,\"zero_at_days\":30,\"noun\":\"meetings\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2519,6 +2541,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -2527,6 +2551,8 @@
         "active",
         "Share new experiences with them: new activities, new places.",
         "[{\"id\":\"judgment\",\"kind\":\"judgment\",\"rubric\":\"Was this activity or place new?\",\"ratings\":{\"0\":\"The activity and place were routine\",\"1\":\"There was a twist on the activity or place\",\"2\":\"The activity or the place were new\",\"3\":\"Both the activity and place were new, or the event was otherwise adventurous\"},\"facts\":[\"action\",{\"fact\":\"action_history\",\"lookback_days\":90},\"location\",{\"fact\":\"location_history\",\"lookback_days\":90}]}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2543,6 +2569,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -2551,6 +2579,8 @@
         "active",
         "Shows up.",
         "[{\"id\":\"a0g0jc\",\"kind\":\"follow_through\",\"penalty\":20,\"recovery\":30,\"look_back_days\":90,\"action\":\"3dnjav\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -2639,6 +2669,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ]
       ]
@@ -2696,6 +2728,8 @@
         "",
         "",
         "active",
+        "",
+        "",
         "",
         "",
         "",
@@ -3588,6 +3622,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ]
       ]
@@ -5037,6 +5073,8 @@
         "note_format",
         "traits",
         "foundations",
+        "serves",
+        "also_serves",
         "version"
        ],
        [
@@ -5047,6 +5085,8 @@
         "",
         "",
         "active",
+        "",
+        "",
         "",
         "",
         "",
@@ -5185,6 +5225,8 @@
         "deadline_rule",
         "activate_when",
         "habit_id",
+        "ongoing",
+        "also_serves",
         "version"
        ]
       ]
@@ -5329,6 +5371,8 @@
         "facts",
         "icon",
         "techniques",
+        "serves",
+        "also_serves",
         "version"
        ],
        [
@@ -5341,6 +5385,8 @@
         "[{\"id\":\"what_matters\",\"name\":\"What matters\",\"summary_prompt\":\"What's important to them, so I can remember it and prepare for it: the people, interests, plans, hopes, worries and coming events in their life that they care about. A Markdown list, kept current -- add what's new, change what's changed, and drop what no longer holds.\",\"log_prompt\":\"What changed in what matters to them, and what in the event showed it.\"}]",
         "",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -5349,6 +5395,8 @@
         "active",
         "Do what I said I would, and keep contact going -- reliable to myself too.",
         "[{\"id\":\"continuity\",\"kind\":\"continuity\",\"last_within_days\":14,\"next_within_days\":14},{\"id\":\"follow_through\",\"kind\":\"follow_through\"},{\"id\":\"count\",\"kind\":\"count\",\"target\":1,\"interval_days\":14,\"zero_at_days\":30,\"noun\":\"meetings\"}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -5365,6 +5413,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -5373,6 +5423,8 @@
         "active",
         "Share new experiences with them: new activities, new places.",
         "[{\"id\":\"judgment\",\"kind\":\"judgment\",\"rubric\":\"Was this activity or place new?\",\"ratings\":{\"0\":\"The activity and place were routine\",\"1\":\"There was a twist on the activity or place\",\"2\":\"The activity or the place were new\",\"3\":\"Both the activity and place were new, or the event was otherwise adventurous\"},\"facts\":[\"action\",{\"fact\":\"action_history\",\"lookback_days\":90},\"location\",{\"fact\":\"location_history\",\"lookback_days\":90}]}]",
+        "",
+        "",
         "",
         "",
         "",
@@ -5389,6 +5441,8 @@
         "",
         "",
         "",
+        "",
+        "",
         "1"
        ],
        [
@@ -5397,6 +5451,8 @@
         "active",
         "Shows up.",
         "[{\"id\":\"a0g0jc\",\"kind\":\"follow_through\",\"penalty\":20,\"recovery\":30,\"look_back_days\":90,\"action\":\"3dnjav\"}]",
+        "",
+        "",
         "",
         "",
         "",
