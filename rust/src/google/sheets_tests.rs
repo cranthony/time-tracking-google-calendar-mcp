@@ -294,6 +294,22 @@ fn falls_back_to_the_title_qualified_range_past_the_end_of_the_grid() {
 }
 
 #[test]
+fn a_write_starting_past_the_end_of_the_grid_adds_the_rows_it_needs() {
+    // Every row of the tab is full, so the next goes just past the last:
+    // Google refuses even an A1 range that starts there.
+    let f = fixture();
+    f.fake.set_row_count(&f.spreadsheet, "Second", 3);
+    f.write(1, "A1:A3", rows(&[&["h"], &["a"], &["b"]]));
+
+    f.write(1, "A4:A", rows(&[&["c"], &["d"]]));
+
+    assert_eq!(f.fake.row_count(&f.spreadsheet, "Second"), 5);
+    assert_eq!(f.read(1, "A1:A"), rows(&[&["h"], &["a"], &["b"], &["c"], &["d"]]));
+    f.fake.forget_kept(&f.spreadsheet);
+    assert_eq!(f.read(1, "A1:A"), rows(&[&["h"], &["a"], &["b"], &["c"], &["d"]]));
+}
+
+#[test]
 fn other_write_errors_are_not_swallowed() {
     let f = fixture();
     f.fake.with(|s| s.fail_next.push(("POST".into(), "values:batchUpdateByDataFilter".into(), 403, "forbidden".into())));

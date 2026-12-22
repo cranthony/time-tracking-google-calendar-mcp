@@ -893,6 +893,10 @@ class FakeGoogle:
         tab, r0, c0, _, _ = self._a1(spreadsheet, unquote(rng))
         rows = body.get("values", [])
         grid = tab["properties"]["gridProperties"]
+        # As Google does: a write from within the grid grows it, but one that
+        # starts past its last row is refused.
+        if r0 >= grid["rowCount"]:
+            raise GoogleError(400, f"Range ({unquote(rng)}) exceeds grid limits. Max rows: {grid['rowCount']}, max columns: 26")
         grid["rowCount"] = max(grid["rowCount"], r0 + len(rows))
         cells = _write(tab, r0, c0, rows)
         return {"spreadsheetId": spreadsheet_id, "updatedRange": unquote(rng), "updatedRows": len(rows), "updatedCells": cells}
