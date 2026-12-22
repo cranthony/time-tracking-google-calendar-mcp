@@ -243,11 +243,17 @@ impl SheetsClient {
     }
 
     pub fn get_sheet_title(&self, spreadsheet_id: &str, sheet_id: i64) -> anyhow::Result<String> {
+        Ok(self.title_and_row_count(spreadsheet_id, sheet_id)?.0)
+    }
+
+    /// A tab's title, and its grid's size in rows.
+    fn title_and_row_count(&self, spreadsheet_id: &str, sheet_id: i64) -> anyhow::Result<(String, Option<i64>)> {
         let response =
             self.execute("GET", &format!("v4/spreadsheets/{spreadsheet_id}"), &[("fields", "sheets.properties".into())], None)?;
         for sheet in response.get("sheets").and_then(Value::as_array).into_iter().flatten() {
             if sheet["properties"]["sheetId"].as_i64() == Some(sheet_id) {
-                return Ok(sheet["properties"]["title"].as_str().unwrap_or_default().to_string());
+                let title = sheet["properties"]["title"].as_str().unwrap_or_default().to_string();
+                return Ok((title, sheet["properties"]["gridProperties"]["rowCount"].as_i64()));
             }
         }
         bail!("No sheet with sheetId {sheet_id} in spreadsheet {spreadsheet_id}")
@@ -583,7 +589,9 @@ impl SheetsClient {
 
     /// Make `runs` in one request, through bounded GridRanges -- falling
     /// back, for one past its tab's last row, to a title-qualified A1
-    /// range (which grows the grid), one run at a time.
+    /// range, one run at a time. That grows the grid only for a run that
+    /// starts within it: for one starting past the last row, which Google
+    /// refuses, the rows it needs are added first.
     fn send(&self, spreadsheet_id: &str, runs: &[Run]) -> anyhow::Result<()> {
         let data: Vec<Value> =
             runs.iter().map(|r| json!({"dataFilter": {"gridRange": r.grid.to_json()}, "majorDimension": "ROWS", "values": r.rows})).collect();
@@ -610,12 +618,20 @@ impl SheetsClient {
             return Ok(());
         }
         let run = &runs[0];
-        let title = self.get_sheet_title(spreadsheet_id, run.grid.sheet_id)?;
+        let end_row = run.grid.end_row.unwrap_or(run.grid.start_row + run.rows.len() as i64);
+        let (title, row_count) = self.title_and_row_count(spreadsheet_id, run.grid.sheet_id)?;
+        if let Some(count) = row_count.filter(|count| run.grid.start_row >= *count) {
+            self.batch_update(
+                spreadsheet_id,
+                json!({"requests": [{"appendDimension": {"sheetId": run.grid.sheet_id, "dimension": "ROWS", "length": end_row - count}}]}),
+                &[],
+            )?;
+        }
         let range = format!(
             "{}:{}{}",
             kept::a1(run.grid.start_row as usize, run.grid.start_column as usize),
             kept::column_letters(run.grid.end_column as usize - 1),
-            run.grid.end_row.unwrap_or(run.grid.start_row + run.rows.len() as i64)
+            end_row
         );
         let qualified = format!("'{}'!{range}", title.replace('\'', "''"));
         self.put_rows(spreadsheet_id, &qualified, &run.rows)

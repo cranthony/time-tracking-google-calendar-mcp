@@ -723,6 +723,11 @@ impl State {
                 let rows = body["values"].as_array().cloned().unwrap_or_default();
                 let tab = &mut sheet.sheets[tab];
                 let count = tab.properties["gridProperties"]["rowCount"].as_u64().unwrap() as usize;
+                // As Google does: a write from within the grid grows it, but
+                // one that starts past its last row is refused.
+                if r0 >= count {
+                    return Err(err(400, format!("Range ({rng}) exceeds grid limits. Max rows: {count}, max columns: 26")));
+                }
                 tab.properties["gridProperties"]["rowCount"] = json!(count.max(r0 + rows.len()));
                 let cells = write(tab, r0, c0, &rows);
                 Ok(Some(json!({"spreadsheetId": sid, "updatedRange": rng, "updatedRows": rows.len(), "updatedCells": cells})))
